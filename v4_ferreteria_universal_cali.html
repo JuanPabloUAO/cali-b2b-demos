@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ferretería Universal Cali | Acero, Soldadura y Despacho Mayorista B2B</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Exo+2:wght@700;800&family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  html, body {
+    background: #0B0F14;
+    color: #F8FAFC;
+    margin: 0;
+    padding: 0;
+    max-width: 100%;
+    overflow-x: clip;
+    font-family: 'Public Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  :root {
+    --steel-bg: #0B0F14;
+    --steel-surface: #121922;
+    --steel-card: #17202B;
+    --amber: #F97316;
+    --amber-bright: #FB923C;
+    --slate-muted: #94A3B8;
+    --line: rgba(248, 250, 252, 0.11);
+  }
+  a { color: inherit; text-decoration: none; }
+  .container { width: min(1240px, calc(100% - 40px)); margin: 0 auto; }
+
+  /* Industrial Telemetry Topbar + Navbar */
+  .topbar {
+    background: #F97316; color: #0B0F14; font-size: 12px; font-weight: 700;
+    letter-spacing: 0.06em; text-transform: uppercase; padding: 8px 0;
+  }
+  .topbar-inner { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+  .navbar {
+    position: sticky; top: 0; z-index: 45;
+    background: rgba(11, 15, 20, 0.88); backdrop-filter: blur(14px);
+    border-bottom: 1px solid var(--line); padding: 14px 0;
+  }
+  .nav-row { display: flex; align-items: center; justify-content: space-between; gap: 18px; }
+  .brand { display: flex; align-items: center; gap: 12px; font-family: 'Exo 2', sans-serif; font-weight: 800; font-size: 18px; letter-spacing: -0.02em; }
+  .brand-hex {
+    width: 36px; height: 36px; border-radius: 8px; background: var(--amber); color: #0B0F14;
+    display: grid; place-items: center; font-weight: 800; flex-shrink: 0;
+  }
+  .nav-links { display: flex; gap: 26px; font-size: 13.5px; font-weight: 600; color: var(--slate-muted); }
+  .nav-links a:hover { color: #FFFFFF; }
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+    min-height: 44px; padding: 11px 22px; border-radius: 10px;
+    font-size: 13.5px; font-weight: 700; cursor: pointer; border: none;
+    transition: transform 0.2s ease, background 0.2s ease; white-space: nowrap;
+  }
+  .btn:hover { transform: translateY(-1.5px); }
+  .btn-amber { background: var(--amber); color: #0B0F14; box-shadow: 0 10px 26px rgba(249, 115, 22, 0.28); }
+  .btn-outline { background: rgba(255, 255, 255, 0.06); color: #F8FAFC; border: 1px solid rgba(255, 255, 255, 0.18); }
+
+  /* Freight Scroll-Style Hero */
+  .hero {
+    position: relative; min-height: 88svh; display: flex; align-items: center;
+    padding: 76px 0 84px; overflow: hidden; background: var(--steel-bg);
+  }
+  .hero-video {
+    position: absolute; inset: 0; width: 100%; height: 100%;
+    object-fit: cover; opacity: 0.88; filter: contrast(1.08) brightness(1.14);
+  }
+  .hero-overlay {
+    position: absolute; inset: 0;
+    background:
+      linear-gradient(90deg, rgba(11, 15, 20, 0.90) 0%, rgba(11, 15, 20, 0.62) 52%, rgba(11, 15, 20, 0.24) 100%),
+      linear-gradient(180deg, rgba(11, 15, 20, 0.20) 0%, rgba(11, 15, 20, 0.88) 100%);
+  }
+  .hero-content { position: relative; z-index: 2; display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 36px; align-items: center; }
+  .tag-industrial {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 6px 12px; border-radius: 6px;
+    background: rgba(249, 115, 22, 0.15); border: 1px solid rgba(249, 115, 22, 0.42);
+    color: var(--amber-bright); font-size: 12px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase;
+    margin-bottom: 18px;
+  }
+  h1 {
+    font-family: 'Exo 2', sans-serif; font-weight: 800;
+    font-size: clamp(48px, 6vw, 78px); line-height: 0.99; letter-spacing: -0.035em;
+    margin: 0 0 20px; text-transform: uppercase;
+  }
+  h1 span { color: var(--amber); }
+  .hero-sub { font-size: clamp(16px, 1.3vw, 18px); line-height: 1.6; color: #CBD5E1; max-width: 56ch; margin: 0 0 28px; }
+  .kpi-panel {
+    background: rgba(18, 25, 34, 0.86); backdrop-filter: blur(14px);
+    border: 1px solid var(--line); border-left: 4px solid var(--amber);
+    border-radius: 16px; padding: 26px; display: grid; gap: 18px;
+  }
+  .kpi-row { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+  .kpi-box { background: rgba(255, 255, 255, 0.03); border: 1px solid var(--line); border-radius: 12px; padding: 14px; }
+  .kpi-box strong { font-family: 'Exo 2', sans-serif; font-size: 28px; color: var(--amber); display: block; }
+  .kpi-box span { font-size: 12.5px; color: var(--slate-muted); }
+
+  /* Interactive B2B Wholesale Quote Cart */
+  .catalog-sec { padding: 88px 0; background: var(--steel-surface); border-top: 1px solid var(--line); }
+  .sec-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 20px; margin-bottom: 40px; flex-wrap: wrap; }
+  h2 { font-family: 'Exo 2', sans-serif; font-size: clamp(32px, 4vw, 50px); line-height: 1.05; letter-spacing: -0.03em; margin: 0; text-transform: uppercase; }
+  .b2b-grid { display: grid; grid-template-columns: 1.3fr 0.7fr; gap: 28px; align-items: start; }
+  .sku-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+  .sku-card {
+    background: var(--steel-card); border: 1px solid var(--line); border-radius: 14px; padding: 20px;
+    display: flex; flex-direction: column; justify-content: space-between; gap: 14px;
+  }
+  .sku-cat { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--amber-bright); }
+  .sku-card h3 { font-size: 16.5px; margin: 4px 0 6px; }
+  .sku-price { font-size: 13px; color: var(--slate-muted); }
+  .qty-ctrl { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding-top: 8px; border-top: 1px solid var(--line); }
+  .qty-btn {
+    width: 40px; height: 40px; min-height: 40px; border-radius: 8px; border: 1px solid rgba(255,255,255,0.18);
+    background: rgba(255,255,255,0.06); color: #FFFFFF; font-size: 18px; font-weight: 700; cursor: pointer;
+  }
+  .qty-val { font-weight: 700; font-size: 16px; min-width: 28px; text-align: center; }
+
+  .dispatch-dock {
+    position: sticky; top: 84px;
+    background: #0B0F14; border: 1px solid rgba(249, 115, 22, 0.4); border-radius: 18px; padding: 26px;
+  }
+  .dock-video { width: 100%; height: 132px; object-fit: cover; border-radius: 10px; margin-bottom: 16px; background: #fff; }
+  .dock-input {
+    width: 100%; min-height: 46px; padding: 10px 14px; border-radius: 10px;
+    background: rgba(255,255,255,0.06); border: 1px solid var(--line); color: #FFFFFF; font-family: inherit; margin: 10px 0 14px;
+  }
+
+  /* Map & Warehouse Pickup Section */
+  .loc-sec { padding: 84px 0; background: var(--steel-bg); border-top: 1px solid var(--line); }
+  .loc-grid { display: grid; grid-template-columns: 0.95fr 1.05fr; gap: 28px; align-items: stretch; }
+  .loc-panel { background: var(--steel-card); border: 1px solid var(--line); border-radius: 18px; padding: 30px; display: flex; flex-direction: column; justify-content: space-between; gap: 18px; }
+  .map-box { border-radius: 18px; overflow: hidden; min-height: 330px; border: 1px solid var(--line); }
+  .map-box iframe { width: 100%; height: 100%; min-height: 330px; border: 0; display: block; }
+
+  footer { background: #070A0E; border-top: 1px solid var(--line); padding: 36px 0; font-size: 13.5px; color: var(--slate-muted); }
+  .footer-flex { display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; }
+  .footer-flex a { color: var(--amber-bright); font-weight: 600; }
+
+  @media (max-width: 900px) {
+    .nav-links, .topbar { display: none; }
+    h1 { font-size: clamp(34px, 8.8vw, 46px); }
+    .hero-content, .b2b-grid, .sku-list, .loc-grid { grid-template-columns: 1fr; }
+    .dispatch-dock { position: static; }
+    .catalog-sec, .loc-sec { padding: 64px 0; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+  }
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="container topbar-inner">
+    <span>+35 AÑOS SUMINISTRANDO A LA INDUSTRIA DEL VALLE · BARRIO SAN NICOLÁS, CALI</span>
+    <span>PBX (602) 883 5430 · WHATSAPP MAYORISTA +57 316 250 8434</span>
+  </div>
+</div>
+
+<header class="navbar">
+  <div class="container nav-row">
+    <a href="#" class="brand">
+      <span class="brand-hex">FU</span>
+      <span>FERRETERÍA UNIVERSAL · CALI</span>
+    </a>
+    <nav class="nav-links" aria-label="Secciones">
+      <a href="#cotizador">Cotizador Mayorista B2B</a>
+      <a href="#bodega">Retiro Exprés San Nicolás</a>
+    </nav>
+    <a class="btn btn-amber" href="https://wa.me/573162508434?text=Hola%20Ferreter%C3%ADa%20Universal%2C%20necesito%20cotizar%20material%20para%20obra%20sin%20hacer%20fila.">
+      Despacho Exprés
+    </a>
+  </div>
+</header>
+
+<section class="hero">
+  <video class="hero-video" autoplay muted loop playsinline preload="metadata" poster="https://d2ol7oe51mr4n9.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/5e018553-cb8a-420a-819f-fcdfa08e5df0.jpg" src="https://d2ol7oe51mr4n9.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/e02bb27f-80d8-445f-a03e-1b609dac4261.mp4"></video>
+  <div class="hero-overlay"></div>
+  <div class="container hero-content">
+    <div>
+      <div class="tag-industrial">Cero Filas en San Nicolás · Aliste Previo B2B</div>
+      <h1>Acero, soldadura y obra gris <span>listos para cargar</span>.</h1>
+      <p class="hero-sub">
+        Evita esperas de 45 minutos en mostrador. Arma tu requisición técnica para ingeniería, interventoría o taller metalmecánico y pasa por Calle 15 solo a cargar tu camión.
+      </p>
+      <div style="display:flex;flex-wrap:wrap;gap:12px;">
+        <a class="btn btn-amber" href="#cotizador">Armar Orden Mayorista →</a>
+        <a class="btn btn-outline" href="https://wa.me/573162508434?text=Hola%20Ferreter%C3%ADa%20Universal%2C%20env%C3%ADo%20listado%20de%20materiales%20para%20cotizaci%C3%B3n%20corporativa.">Enviar Lista por Foto / PDF</a>
+      </div>
+    </div>
+
+    <aside class="kpi-panel" aria-label="Respaldo operativo">
+      <div style="font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:0.06em;color:var(--amber-bright);">
+        Respaldo Industrial Verificado
+      </div>
+      <div class="kpi-row">
+        <div class="kpi-box"><strong>+35 años</strong><span>Trayectoria en San Nicolás, Cali</span></div>
+        <div class="kpi-box"><strong>4.3 ★</strong><span>Reputación en Google Maps</span></div>
+        <div class="kpi-box"><strong>15 min</strong><span>Aliste rápido por WhatsApp B2B</span></div>
+        <div class="kpi-box"><strong>Mayorista</strong><span>Precios por volumen y obra</span></div>
+      </div>
+    </aside>
+  </div>
+</section>
+
+<section id="cotizador" class="catalog-sec" data-interactive="b2b-wholesale-cart">
+  <div class="container">
+    <div class="sec-head">
+      <div>
+        <span style="color:var(--amber);font-size:12px;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;display:block;margin-bottom:8px;">Requisición Digital Instantánea</span>
+        <h2>Cotizador de Obra y Metalmecánica</h2>
+      </div>
+      <span style="color:var(--slate-muted);font-size:14px;">Selecciona cantidades referenciales para pre-liquidar tu pedido</span>
+    </div>
+
+    <div class="b2b-grid">
+      <div class="sku-list" id="skuContainer">
+        <article class="sku-card" data-name="Soldadura E6013 / E7018 (Caja 20kg)" data-price="248000">
+          <div>
+            <span class="sku-cat">Metalmecánica &amp; Soldadura</span>
+            <h3>Soldadura E6013 / E7018 Industrial (Caja 20 kg)</h3>
+            <div class="sku-price">Ref. base mayorista: $248.000 COP / caja</div>
+          </div>
+          <div class="qty-ctrl">
+            <button type="button" class="qty-btn" data-delta="-1" aria-label="Restar">−</button>
+            <span class="qty-val">1</span>
+            <button type="button" class="qty-btn" data-delta="1" aria-label="Sumar">+</button>
+          </div>
+        </article>
+
+        <article class="sku-card" data-name="Perfil Estructural Rectangular 6m" data-price="142000">
+          <div>
+            <span class="sku-cat">Acero Estructural</span>
+            <h3>Perfil Rectangular Estructural Calibre 14 (Tramo 6m)</h3>
+            <div class="sku-price">Ref. base mayorista: $142.000 COP / tramo</div>
+          </div>
+          <div class="qty-ctrl">
+            <button type="button" class="qty-btn" data-delta="-1" aria-label="Restar">−</button>
+            <span class="qty-val">2</span>
+            <button type="button" class="qty-btn" data-delta="1" aria-label="Sumar">+</button>
+          </div>
+        </article>
+
+        <article class="sku-card" data-name="Kit Discos Corte & Desbaste 7 pulg (x25)" data-price="165000">
+          <div>
+            <span class="sku-cat">Abrasivos &amp; Corte</span>
+            <h3>Pack x25 Discos de Corte y Desbaste 7" Alto Rendimiento</h3>
+            <div class="sku-price">Ref. base mayorista: $165.000 COP / pack</div>
+          </div>
+          <div class="qty-ctrl">
+            <button type="button" class="qty-btn" data-delta="-1" aria-label="Restar">−</button>
+            <span class="qty-val">0</span>
+            <button type="button" class="qty-btn" data-delta="1" aria-label="Sumar">+</button>
+          </div>
+        </article>
+
+        <article class="sku-card" data-name="Cemento Estructural Uso General (x10 bultos)" data-price="325000">
+          <div>
+            <span class="sku-cat">Obra Gris &amp; Concreto</span>
+            <h3>Lote x10 Bultos Cemento Estructural 50 kg</h3>
+            <div class="sku-price">Ref. base mayorista: $325.000 COP / lote</div>
+          </div>
+          <div class="qty-ctrl">
+            <button type="button" class="qty-btn" data-delta="-1" aria-label="Restar">−</button>
+            <span class="qty-val">0</span>
+            <button type="button" class="qty-btn" data-delta="1" aria-label="Sumar">+</button>
+          </div>
+        </article>
+      </div>
+
+      <aside class="dispatch-dock">
+        <video class="dock-video" autoplay muted loop playsinline preload="metadata" src="https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20261023_081647_05682ad8-bfc0-41de-a226-997234fe04ee.mp4"></video>
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+          <span style="font-size:12px;font-weight:700;text-transform:uppercase;color:var(--amber-bright);">Resumen de Requisición</span>
+          <span id="tierBadge" style="font-size:11.5px;padding:4px 9px;border-radius:999px;background:rgba(249,115,22,0.18);color:var(--amber-bright);font-weight:700;">Tarifa Mayorista</span>
+        </div>
+        <div id="cartTotal" style="font-family:'Exo 2',sans-serif;font-size:36px;font-weight:800;margin:4px 0 8px;">$532.000 COP</div>
+        <p id="cartLines" style="font-size:13px;color:var(--slate-muted);margin:0 0 12px;">2 referencias activas listas para aliste en bodega San Nicolás.</p>
+        <label for="obraInput" style="font-size:12px;font-weight:600;color:#CBD5E1;">Empresa / Ingeniero / NIT (opcional)</label>
+        <input id="obraInput" class="dock-input" type="text" placeholder="Ej. Constructora del Pacífico SAS">
+        <button type="button" id="sendOrderWa" class="btn btn-amber" style="width:100%;">
+          Enviar Orden de Aliste por WhatsApp →
+        </button>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<section id="bodega" class="loc-sec">
+  <div class="container loc-grid">
+    <div class="loc-panel">
+      <div>
+        <span style="color:var(--amber);font-size:12px;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;">Sede Principal y Bodega de Carga</span>
+        <h2 style="margin:10px 0 14px;font-size:clamp(28px,3.2vw,40px);">Barrio San Nicolás, Cali</h2>
+        <p style="color:#CBD5E1;font-size:15px;line-height:1.6;margin:0 0 16px;">
+          Calle 15 # 11b-05 / Calle 15 # 11-57, corazón ferretero e industrial de Cali. Coordina tu pedido por WhatsApp para retiro exprés en mostrador corporativo o despacho urbano.
+        </p>
+        <p style="font-size:14px;margin:6px 0;"><strong>WhatsApp Ventas B2B:</strong> +57 316 250 8434</p>
+        <p style="font-size:14px;margin:6px 0;"><strong>Conmutador PBX:</strong> (602) 883 5430</p>
+      </div>
+      <a class="btn btn-outline" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Ferreteria+Universal+Calle+15+11b-05+San+Nicolas+Cali">
+        Ver Ruta de Camiones en Google Maps ↗
+      </a>
+    </div>
+    <div class="map-box">
+      <iframe title="Mapa Ferretería Universal San Nicolás Cali" loading="lazy" src="https://maps.google.com/maps?q=Calle%2015%2011b-05%20San%20Nicolas%20Cali%20Colombia&t=&z=15&ie=UTF8&iwloc=&output=embed"></iframe>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container footer-flex">
+    <div>© 2026 Ferretería Universal (Cali) · San Nicolás, Valle del Cauca.</div>
+    <div>
+      Ingeniería y Plataforma B2B por <a href="https://juanpablouao.github.io/cali-b2b-demos/portafolio_juan_pablo_campo.html" target="_blank" rel="noopener">Ing. Juan Campo | Autómata Studio</a> · <a href="https://wa.me/573224994643?text=Hola%20Ing.%20Juan%20Campo%2C%20vi%20un%20sitio%20de%20Aut%C3%B3mata%20Studio%20y%20deseo%20informaci%C3%B3n." target="_blank" rel="noopener">Contacto</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function() {
+  const cards = document.querySelectorAll('.sku-card');
+  const totalEl = document.getElementById('cartTotal');
+  const linesEl = document.getElementById('cartLines');
+  const badgeEl = document.getElementById('tierBadge');
+  const obraEl = document.getElementById('obraInput');
+  const sendBtn = document.getElementById('sendOrderWa');
+
+  function recalc() {
+    let sum = 0, items = [];
+    cards.forEach(c => {
+      const q = parseInt(c.querySelector('.qty-val').textContent, 10) || 0;
+      const p = parseFloat(c.dataset.price || '0');
+      if (q > 0) {
+        sum += q * p;
+        items.push(q + 'x ' + c.dataset.name);
+      }
+    });
+    const discount = sum >= 900000 ? 0.92 : 1.0;
+    const finalSum = Math.round(sum * discount);
+    totalEl.textContent = '$' + finalSum.toLocaleString('es-CO') + ' COP';
+    badgeEl.textContent = discount < 1 ? 'Volumen Obra (-8%)' : 'Tarifa Mayorista';
+    linesEl.textContent = items.length ? items.join(' · ') : 'Selecciona al menos 1 ítem para pre-liquidar.';
+    return items;
+  }
+
+  cards.forEach(c => {
+    const valEl = c.querySelector('.qty-val');
+    c.querySelectorAll('.qty-btn').forEach(b => b.addEventListener('click', () => {
+      const d = parseInt(b.dataset.delta, 10);
+      const next = Math.max(0, (parseInt(valEl.textContent, 10) || 0) + d);
+      valEl.textContent = String(next);
+      recalc();
+    }));
+  });
+
+  sendBtn.addEventListener('click', () => {
+    const items = recalc();
+    const company = obraEl.value.trim() ? ('Empresa/Obra: ' + obraEl.value.trim() + '. ') : '';
+    const detail = items.length ? items.join(', ') : 'Cotización general de materiales';
+    const msg = 'Hola Ferretería Universal Cali, ' + company + 'solicito aliste rápido en San Nicolás para: ' + detail + '.';
+    window.open('https://wa.me/573162508434?text=' + encodeURIComponent(msg), '_blank');
+  });
+  recalc();
+})();
+</script>
+</body>
+</html>
