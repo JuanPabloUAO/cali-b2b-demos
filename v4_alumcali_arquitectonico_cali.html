@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>Alumcali S.A.S. | Perfilería en Aluminio Arquitectónico y Vidrio Templado en Cali</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -13,134 +13,347 @@
     color: #111317;
     margin: 0;
     padding: 0;
-    max-width: 100%;
-    overflow-x: clip;
     font-family: 'Inter Tight', -apple-system, BlinkMacSystemFont, sans-serif;
-    -webkit-font-smoothing: antialiased;
+    line-height: 1.55;
   }
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5rem;
+    scroll-padding-bottom: calc(2rem + env(safe-area-inset-bottom, 0px));
+  }
+  
   *, *::before, *::after { box-sizing: border-box; }
+  img, video, iframe { max-inline-size: 100%; display: block; }
+  body { overflow-wrap: break-word; -webkit-font-smoothing: antialiased; }
+  a, code { overflow-wrap: anywhere; }
+  h1, h2, h3 { text-wrap: balance; }
+  p, li { text-wrap: pretty; }
+  fieldset { border: 0; margin: 0; padding: 0; min-inline-size: 0; }
+  legend { padding: 0; }
+  .visually-hidden {
+    position: absolute;
+    clip-path: inset(50%);
+    overflow: hidden;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    padding: 0;
+    border: 0;
+    white-space: nowrap;
+  }
+  :focus-visible { outline: 3px solid currentColor; outline-offset: 2px; }
+
   :root {
     --alabaster: #EFEFE9;
     --paper: #FFFFFF;
     --graphite: #111317;
     --graphite-mid: #1A1D24;
-    --cobalt: #1E40AF;
-    --muted: #525866;
-    --hairline: rgba(17, 19, 23, 0.12);
+    --muted: #4E5563;
+    --hairline: rgba(17, 19, 23, 0.13);
+    --tap-min: 48px;
   }
+  @media (pointer: coarse) { :root { --tap-min: 52px; } }
   a { color: inherit; text-decoration: none; }
-  .container { width: min(1240px, calc(100% - 40px)); margin: 0 auto; }
+  .container { width: min(100% - 2rem, 77rem); margin-inline: auto; }
 
-  /* Swiss Architectural Header */
+  /* MOBILE-FIRST HEADER */
   .header {
-    position: sticky; top: 0; z-index: 45;
-    background: rgba(239, 239, 233, 0.86); backdrop-filter: blur(14px);
-    border-bottom: 1px solid var(--hairline); padding: 14px 0;
+    position: sticky;
+    top: 0;
+    z-index: 45;
+    background: rgba(239, 239, 233, 0.92);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border-bottom: 1px solid var(--hairline);
+    padding: max(0.65rem, env(safe-area-inset-top, 0px)) 0 0.65rem;
   }
-  .header-row { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
-  .brand { display: flex; align-items: center; gap: 12px; font-family: 'Archivo', sans-serif; font-weight: 800; font-size: 17px; letter-spacing: -0.03em; }
+  .header-row {
+    display: flex;
+    flex-wrap: nowrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+  }
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 0.55rem;
+    font-family: 'Archivo', sans-serif;
+    font-weight: 800;
+    font-size: 0.88rem;
+    letter-spacing: -0.02em;
+    min-inline-size: 0;
+    flex: 1 1 auto;
+    line-height: 1.15;
+  }
+  .brand-sub { display: block; font-size: 0.7rem; color: var(--muted); font-weight: 600; font-family: 'Inter Tight', sans-serif; letter-spacing: 0; }
   .frame-icon {
-    width: 34px; height: 34px; border: 2.5px solid #111317; border-radius: 6px;
-    display: grid; place-items: center; font-size: 12px; font-weight: 800; flex-shrink: 0;
+    width: 2.15rem;
+    height: 2.15rem;
+    border: 2.5px solid #111317;
+    border-radius: 0.4rem;
+    display: grid;
+    place-items: center;
+    font-size: 0.74rem;
+    font-weight: 800;
+    flex-shrink: 0;
   }
-  .nav-links { display: flex; gap: 26px; font-size: 13.5px; font-weight: 600; color: var(--muted); }
-  .nav-links a:hover { color: #111317; }
+  .nav-links { display: none; }
+
   .btn {
-    display: inline-flex; align-items: center; justify-content: center; gap: 8px;
-    min-height: 44px; padding: 11px 22px; border-radius: 999px;
-    font-size: 13.5px; font-weight: 600; cursor: pointer; border: none;
-    transition: transform 0.2s ease, background 0.2s ease; white-space: nowrap;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    min-block-size: var(--tap-min);
+    min-inline-size: var(--tap-min);
+    padding: 0.72rem 1.15rem;
+    border-radius: 999px;
+    font-family: inherit;
+    font-size: 0.94rem;
+    font-weight: 600;
+    cursor: pointer;
+    border: none;
+    text-align: center;
+    transition: transform 0.2s ease;
   }
-  .btn:hover { transform: translateY(-1.5px); }
+  .btn:hover { transform: translateY(-1px); }
+  .btn-nav { padding: 0.55rem 0.9rem; font-size: 0.82rem; min-block-size: 44px; flex-shrink: 0; }
   .btn-dark { background: #111317; color: #FFFFFF; }
   .btn-light { background: #FFFFFF; color: #111317; border: 1px solid var(--hairline); }
+  .btn-full { inline-size: 100%; }
 
-  /* Architectural Light Video Hero (Black Villa #1 — white sky, text space top) */
-  .hero { padding: 48px 0 72px; background: var(--alabaster); }
-  .hero-top { display: grid; grid-template-columns: 1.25fr 0.75fr; gap: 28px; align-items: end; margin-bottom: 32px; }
-  .kicker { font-size: 12px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); margin-bottom: 14px; display: block; }
+  /* MOBILE-FIRST ARCHITECTURAL HERO */
+  .hero { padding: 1.85rem 0 3rem; background: var(--alabaster); min-block-size: calc(100dvh - 4rem); display: flex; align-items: center; }
+  .hero-top {
+    display: flex;
+    flex-direction: column;
+    gap: 1.15rem;
+    margin-block-end: 1.5rem;
+  }
+  .kicker { font-size: 0.74rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); display: block; margin-block-end: 0.5rem; }
   h1 {
-    font-family: 'Archivo', sans-serif; font-weight: 800;
-    font-size: clamp(48px, 6.2vw, 84px); line-height: 0.96; letter-spacing: -0.045em;
+    font-family: 'Archivo', sans-serif;
+    font-weight: 800;
+    font-size: clamp(2.1rem, 1.3rem + 4.2vw, 5.15rem);
+    line-height: 0.99;
+    letter-spacing: -0.04em;
     margin: 0;
   }
-  .hero-aside { display: flex; flex-direction: column; gap: 18px; padding-bottom: 6px; }
-  .hero-aside p { font-size: 16px; line-height: 1.58; color: var(--muted); margin: 0; }
+  .hero-aside { display: flex; flex-direction: column; gap: 1rem; }
+  .hero-aside p { font-size: 0.98rem; color: var(--muted); margin: 0; max-inline-size: 54ch; }
+  .hero-btns { display: flex; flex-direction: column; gap: 0.65rem; }
+
   .showcase-frame {
-    position: relative; border-radius: 26px; overflow: hidden; height: clamp(320px, 52vh, 520px);
-    border: 1px solid var(--hairline); background: #D8D8D0;
+    position: relative;
+    inline-size: 100%;
+    min-inline-size: 0;
+    block-size: clamp(14rem, 54vw, 30rem);
+    border-radius: 1.25rem;
+    overflow: hidden;
+    border: 1px solid var(--hairline);
+    background: #D8D8D0;
   }
-  .showcase-frame video { width: 100%; height: 100%; object-fit: cover; object-position: center; }
+  .showcase-frame video { inline-size: 100%; block-size: 100%; object-fit: cover; }
   .showcase-badges {
-    position: absolute; left: 22px; right: 22px; bottom: 20px;
-    display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap;
+    position: absolute;
+    left: 0.75rem;
+    right: 0.75rem;
+    bottom: 0.75rem;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
   }
   .glass-pill {
-    background: rgba(17, 19, 23, 0.78); backdrop-filter: blur(12px);
-    color: #FFFFFF; padding: 9px 16px; border-radius: 999px; font-size: 12.5px; font-weight: 600;
+    background: rgba(17, 19, 23, 0.82);
+    backdrop-filter: blur(10px);
+    color: #FFFFFF;
+    padding: 0.4rem 0.75rem;
+    border-radius: 999px;
+    font-size: 0.74rem;
+    font-weight: 600;
   }
 
-  /* Systems Spec Bento */
-  .systems-sec { padding: 76px 0; background: var(--paper); border-top: 1px solid var(--hairline); }
-  .sys-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; margin-top: 36px; }
+  /* MOBILE-FIRST ARCHITECTURAL SERIES */
+  .systems-sec { padding: 3.75rem 0; background: var(--paper); border-top: 1px solid var(--hairline); }
+  h2 {
+    font-family: 'Archivo', sans-serif;
+    font-size: clamp(1.8rem, 1.3rem + 2.2vw, 3.1rem);
+    line-height: 1.06;
+    letter-spacing: -0.03em;
+    margin: 0;
+  }
+  .sys-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.85rem;
+    margin-block-start: 1.5rem;
+  }
   .sys-card {
-    background: var(--alabaster); border-radius: 20px; padding: 24px;
-    border: 1px solid var(--hairline); display: flex; flex-direction: column; justify-content: space-between; gap: 16px;
+    background: var(--alabaster);
+    border-radius: 1.1rem;
+    padding: 1.25rem;
+    border: 1px solid var(--hairline);
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
   }
-  .sys-code { font-family: 'Archivo', sans-serif; font-size: 28px; font-weight: 800; letter-spacing: -0.03em; }
-  .sys-card h3 { font-size: 17px; margin: 6px 0; }
-  .sys-card p { font-size: 14px; color: var(--muted); line-height: 1.55; margin: 0; }
+  .sys-code { font-family: 'Archivo', sans-serif; font-size: 1.45rem; font-weight: 800; letter-spacing: -0.025em; }
+  .sys-card h3 { font-size: 1.05rem; margin: 0; }
+  .sys-card p { font-size: 0.9rem; color: var(--muted); margin: 0; }
 
-  /* Dark Anodized B2B Despiece & 6m Pickup Scheduler */
-  .calc-sec { background: var(--graphite); color: #F5F5F2; padding: 92px 0; }
-  .calc-grid { display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 32px; align-items: stretch; }
+  /* MOBILE-FIRST DESPIECE CALCULATOR (@container) */
+  .calc-sec {
+    background: var(--graphite);
+    color: #F5F5F2;
+    padding: 3.75rem 0;
+    container: alu-calc / inline-size;
+  }
+  .calc-form {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.25rem;
+    margin-block-start: 1.35rem;
+  }
   .calc-box {
-    background: var(--graphite-mid); border: 1px solid rgba(255, 255, 255, 0.12);
-    border-radius: 24px; padding: 32px;
+    background: var(--graphite-mid);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    border-radius: 1.25rem;
+    padding: 1.25rem;
+    min-inline-size: 0;
   }
-  .lbl-w { display: block; font-size: 12px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #93C5FD; margin: 16px 0 8px; }
-  .lbl-w:first-child { margin-top: 0; }
-  select, input[type="number"], input[type="text"] {
-    width: 100%; min-height: 46px; padding: 11px 14px; border-radius: 12px;
-    background: rgba(255, 255, 255, 0.07); border: 1px solid rgba(255, 255, 255, 0.16);
-    color: #FFFFFF; font-family: inherit; font-size: 15px;
+  .form-group { margin-block-end: 1.3rem; min-inline-size: 0; }
+  .form-group:last-child { margin-block-end: 0; }
+  .lbl-w {
+    display: block;
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: #93C5FD;
+    margin-block-end: 0.55rem;
   }
-  select option { background: #1A1D24; color: #FFFFFF; }
-  .dim-row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+
+  .radio-2x2 {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.55rem;
+  }
+  .finish-2x2 {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.55rem;
+  }
+  .choice-label {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    min-block-size: var(--tap-min);
+    padding: 0.7rem 0.85rem;
+    border-radius: 0.75rem;
+    background: rgba(255, 255, 255, 0.06);
+    border: 1.5px solid rgba(255, 255, 255, 0.16);
+    font-weight: 600;
+    font-size: 0.9rem;
+    cursor: pointer;
+  }
+  .finish-2x2 .choice-label { justify-content: center; text-align: center; padding: 0.65rem 0.45rem; }
+  input[type="radio"]:checked + .choice-label {
+    background: rgba(147, 197, 253, 0.18);
+    border-color: #93C5FD;
+    color: #FFFFFF;
+  }
+  input[type="radio"]:focus-visible + .choice-label {
+    outline: 3px solid #93C5FD;
+    outline-offset: 2px;
+  }
+
+  /* Mobile-Safe Decimal Inputs (type="text" + inputmode="decimal" per forms guide!) */
+  .dim-row {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(5.6rem, 1fr));
+    gap: 0.65rem;
+  }
+  .dim-field label { display: block; font-size: 0.78rem; color: #CBD5E1; margin-block-end: 0.3rem; }
+  .num-input {
+    inline-size: 100%;
+    min-block-size: var(--tap-min);
+    padding: 0.7rem 0.75rem;
+    border-radius: 0.75rem;
+    background: rgba(255, 255, 255, 0.08);
+    border: 1.5px solid rgba(255, 255, 255, 0.22);
+    color: #FFFFFF;
+    font: inherit;
+    font-size: max(1rem, 1em);
+    font-weight: 600;
+    text-align: center;
+  }
+
   .calc-out {
-    position: relative; border-radius: 24px; overflow: hidden;
-    border: 1px solid rgba(255, 255, 255, 0.14); padding: 32px;
-    display: flex; flex-direction: column; justify-content: space-between; gap: 20px;
+    position: relative;
+    border-radius: 1.25rem;
+    overflow: hidden;
+    border: 1.5px solid rgba(147, 197, 253, 0.36);
+    padding: 1.35rem;
     background: #0B0D10;
+    min-inline-size: 0;
   }
-  .calc-out video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0.28; }
-  .calc-out-inner { position: relative; z-index: 2; display: flex; flex-direction: column; justify-content: space-between; height: 100%; gap: 20px; }
-  .metric-pair { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; margin-top: 14px; }
-  .metric-tile { background: rgba(255, 255, 255, 0.08); backdrop-filter: blur(10px); border-radius: 16px; padding: 16px; border: 1px solid rgba(255, 255, 255, 0.14); }
-  .metric-tile strong { font-family: 'Archivo', sans-serif; font-size: 30px; display: block; }
+  .calc-out video { position: absolute; inset: 0; inline-size: 100%; block-size: 100%; object-fit: cover; opacity: 0.28; }
+  .calc-out-inner { position: relative; z-index: 2; display: flex; flex-direction: column; justify-content: space-between; block-size: 100%; gap: 1.2rem; }
+  .metric-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.65rem; margin-block-start: 0.65rem; }
+  .metric-tile { background: rgba(255, 255, 255, 0.09); backdrop-filter: blur(10px); border-radius: 0.9rem; padding: 0.9rem; border: 1px solid rgba(255, 255, 255, 0.16); min-inline-size: 0; }
+  .metric-tile strong { font-family: 'Archivo', sans-serif; font-size: clamp(1.45rem, 1.2rem + 1vw, 2rem); display: block; line-height: 1.1; }
 
-  /* Barrio Obrero Location */
-  .loc-sec { padding: 84px 0; background: var(--alabaster); }
-  .loc-grid { display: grid; grid-template-columns: 0.92fr 1.08fr; gap: 28px; align-items: stretch; }
-  .loc-card { background: #FFFFFF; border-radius: 24px; padding: 32px; border: 1px solid var(--hairline); display: flex; flex-direction: column; justify-content: space-between; gap: 18px; }
-  .map-wrap { border-radius: 24px; overflow: hidden; min-height: 330px; border: 1px solid var(--hairline); }
-  .map-wrap iframe { width: 100%; height: 100%; min-height: 330px; border: 0; display: block; }
+  /* MOBILE-FIRST MAP */
+  .loc-sec { padding: 3.75rem 0; background: var(--alabaster); }
+  .loc-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.25rem; }
+  .loc-card { background: #FFFFFF; border-radius: 1.25rem; padding: 1.35rem; border: 1px solid var(--hairline); display: flex; flex-direction: column; gap: 1rem; }
+  .map-wrap { inline-size: 100%; min-inline-size: 0; block-size: clamp(14rem, 58vw, 21rem); border-radius: 1.25rem; overflow: hidden; border: 1px solid var(--hairline); }
+  .map-wrap iframe { inline-size: 100%; block-size: 100%; border: 0; }
 
-  footer { background: #111317; color: rgba(255, 255, 255, 0.72); padding: 36px 0; font-size: 13.5px; }
-  .foot-row { display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; }
-  .foot-row a { color: #93C5FD; font-weight: 600; }
-
-  @media (max-width: 900px) {
-    .nav-links { display: none; }
-    .brand { font-size: 13.5px; gap: 8px; }
-    .header .btn { padding: 9px 14px; font-size: 12.5px; min-height: 40px; }
-    h1 { font-size: clamp(34px, 9vw, 46px); }
-    .hero-top, .sys-grid, .calc-grid, .loc-grid { grid-template-columns: 1fr; }
-    .dim-row { grid-template-columns: 1fr; }
-    .systems-sec, .calc-sec, .loc-sec { padding: 64px 0; }
+  footer {
+    background: #111317;
+    color: rgba(255, 255, 255, 0.75);
+    padding: 2.25rem 0 calc(2.25rem + env(safe-area-inset-bottom, 0px));
+    font-size: 0.85rem;
   }
+  .foot-row { display: flex; flex-direction: column; gap: 0.75rem; }
+  .foot-row a { color: #93C5FD; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+
+  /* CONTAINER QUERIES */
+  @container alu-calc (inline-size > 34rem) {
+    .radio-2x2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .finish-2x2 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  }
+  @container alu-calc (inline-size > 56rem) {
+    .calc-form { grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr); align-items: stretch; gap: 1.75rem; }
+  }
+
+  /* TABLET SCALE-UP */
+  @media (min-width: 48rem) {
+    .container { width: min(100% - 3rem, 77rem); }
+    .hero-btns { flex-direction: row; flex-wrap: wrap; }
+    .sys-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.15rem; }
+    .systems-sec, .calc-sec, .loc-sec { padding: 5.25rem 0; }
+    .calc-box, .calc-out, .loc-card { padding: 2rem; }
+    .foot-row { flex-direction: row; justify-content: space-between; align-items: center; }
+  }
+
+  /* DESKTOP SCALE-UP */
+  @media (min-width: 64rem) {
+    .brand { flex: 0 1 auto; font-size: 1.02rem; }
+    .nav-links { display: flex; gap: 1.65rem; font-size: 0.88rem; font-weight: 600; color: var(--muted); }
+    .nav-links a:hover { color: #111317; }
+    .hero-top { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.75fr); align-items: end; gap: 2rem; margin-block-end: 2rem; }
+    .showcase-frame { aspect-ratio: 21 / 9; }
+    .sys-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    .loc-grid { grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr); align-items: stretch; gap: 1.75rem; }
+    .map-wrap { aspect-ratio: auto; min-block-size: 21rem; }
+  }
+
   @media (prefers-reduced-motion: reduce) {
-    *, *::before, *::after { animation: none !important; transition: none !important; }
+    *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
   }
 </style>
 </head>
@@ -149,17 +362,15 @@
 <header class="header">
   <div class="container header-row">
     <a href="#" class="brand">
-      <span class="frame-icon">AL</span>
-      <span>ALUMCALI S.A.S. · ARQUITECTÓNICO</span>
+      <span class="frame-icon" aria-hidden="true">AL</span>
+      <span>ALUMCALI S.A.S. <span class="brand-sub">· Arquitectónico Cali</span></span>
     </a>
     <nav class="nav-links" aria-label="Secciones">
       <a href="#sistemas">Series Monumental &amp; 8025</a>
-      <a href="#despiece">Calculador de Perfilería 6m</a>
-      <a href="#planta">Despacho Barrio Obrero</a>
+      <a href="#despiece">Calculador 6m</a>
+      <a href="#planta">Barrio Obrero</a>
     </nav>
-    <a class="btn btn-dark" href="https://wa.me/573176672709?text=Hola%20Alumcali%20S.A.S.%2C%20solicito%20cotizaci%C3%B3n%20de%20perfiler%C3%ADa%20arquitect%C3%B3nica%20y%20vidrio.">
-      Cotizar Plano / Obra
-    </a>
+    <a class="btn btn-dark btn-nav" href="#despiece">Calcular Obra</a>
   </div>
 </header>
 
@@ -167,16 +378,16 @@
   <div class="container">
     <div class="hero-top">
       <div>
-        <span class="kicker">Sistemas Arquitectónicos · Vidrio Templado · Fachadas en Cali</span>
+        <span class="kicker">Sistemas Arquitectónicos · Vidrio Templado · Cali</span>
         <h1>Perfilería de precisión para obras que definen el horizonte.</h1>
       </div>
       <div class="hero-aside">
         <p>
-          Precios directos por paquete y atado para constructores, arquitectos y talleres ventaneros del Valle del Cauca. Programa el cargue de tus perfiles de 6 metros sin congestión en Carrera 9.
+          Precios directos por paquete y atado para constructores, arquitectos y talleres ventaneros del Valle. Calcula tu despiece en el celular y programa cargue de tramos de 6m sin fila en Carrera 9.
         </p>
-        <div style="display:flex;flex-wrap:wrap;gap:10px;">
+        <div class="hero-btns">
           <a class="btn btn-dark" href="#despiece">Calcular Despiece y Cargue →</a>
-          <a class="btn btn-light" href="https://wa.me/573176672709?text=Hola%20Alumcali%2C%20deseo%20enviar%20cuadro%20de%20ventaner%C3%ADa%20para%20licitaci%C3%B3n."> Portal Constructoras</a>
+          <a class="btn btn-light" href="https://wa.me/573176672709?text=Hola%20Alumcali%2C%20deseo%20enviar%20cuadro%20de%20ventaner%C3%ADa%20para%20licitaci%C3%B3n.">Portal Constructoras</a>
         </div>
       </div>
     </div>
@@ -185,7 +396,7 @@
       <video autoplay muted loop playsinline preload="metadata" src="https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20260503_144509_89e2d612-8af2-45c3-90f4-4831bc60715d.mp4"></video>
       <div class="showcase-badges">
         <span class="glass-pill">★ 4.3 / 5 Google Maps · Carrera 9 # 20-08, Cali</span>
-        <span class="glass-pill">Anodizado Mate · Negro Arquitectónico · Folio Madera</span>
+        <span class="glass-pill">Anodizado · Negro Mate · Folio Madera</span>
       </div>
     </div>
   </div>
@@ -194,103 +405,127 @@
 <section id="sistemas" class="systems-sec">
   <div class="container">
     <span class="kicker">Catálogo Estructural de Fábrica</span>
-    <h2 style="font-family:'Archivo',sans-serif;font-size:clamp(32px,4vw,50px);letter-spacing:-0.035em;margin:0;">Series certificadas para ventanería acústica y monumental.</h2>
+    <h2>Series certificadas para ventanería acústica y monumental.</h2>
     <div class="sys-grid">
       <article class="sys-card">
         <span class="sys-code">MONUMENTAL</span>
-        <div>
-          <h3>Grandes Luces y Terrazas</h3>
-          <p>Riel reforzado de alta inercia para puertas ventanas de piso a techo y fachadas residenciales de lujo.</p>
-        </div>
+        <h3>Grandes Luces y Terrazas</h3>
+        <p>Riel reforzado de alta inercia para puertas ventanas de piso a techo y fachadas residenciales de lujo.</p>
       </article>
       <article class="sys-card">
         <span class="sys-code">SERIE 8025</span>
-        <div>
-          <h3>Hermeticidad y Sello Acústico</h3>
-          <p>Estándar favorito en proyectos multifamiliares en Cali por su rodamiento suave y resistencia al viento.</p>
-        </div>
+        <h3>Hermeticidad y Sello Acústico</h3>
+        <p>Estándar favorito en proyectos multifamiliares en Cali por su rodamiento suave y resistencia al viento.</p>
       </article>
       <article class="sys-card">
         <span class="sys-code">5020 / 744</span>
-        <div>
-          <h3>Ventanería Versátil de Obra</h3>
-          <p>Óptimo rendimiento en corte de tramos de 6 metros con accesorios completos en stock inmediato.</p>
-        </div>
+        <h3>Ventanería Versátil de Obra</h3>
+        <p>Óptimo rendimiento en corte de tramos de 6 metros con accesorios completos en inventario inmediato.</p>
       </article>
       <article class="sys-card">
         <span class="sys-code">TEMPLADO</span>
-        <div>
-          <h3>Divisiones y Fachada Flotante</h3>
-          <p>Vidrio de seguridad 6mm, 8mm y 10mm con herrajes en acero inoxidable y pasamanos arquitectónicos.</p>
-        </div>
+        <h3>Divisiones y Fachada Flotante</h3>
+        <p>Vidrio de seguridad 6mm, 8mm y 10mm con herrajes en acero inoxidable y pasamanos arquitectónicos.</p>
       </article>
     </div>
   </div>
 </section>
 
 <section id="despiece" class="calc-sec" data-interactive="aluminum-cut-calculator">
-  <div class="container calc-grid">
-    <div class="calc-box">
-      <span style="color:#93C5FD;font-size:12px;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;">Herramienta para Arquitectos y Ventaneros</span>
-      <h2 style="font-family:'Archivo',sans-serif;font-size:clamp(28px,3.6vw,44px);letter-spacing:-0.03em;margin:8px 0 18px;">Pre-calculador de perfilería 6m y turno de cargue.</h2>
+  <div class="container">
+    <span style="color:#93C5FD;font-size:0.75rem;font-weight:700;letter-spacing:0.09em;text-transform:uppercase;">Herramienta Táctil para Obra y Taller</span>
+    <h2 style="margin-block-start:0.35rem;">Calculador de perfilería 6m y vidrio templado.</h2>
 
-      <label class="lbl-w" for="aluSystem">1. Sistema arquitectónico</label>
-      <select id="aluSystem">
-        <option value="Serie Monumental Corrediza|1.35">Serie Monumental Corrediza (Grandes formatos)</option>
-        <option value="Sistema 8025 Ventanería / Puerta|1.18">Sistema 8025 Ventanería / Balcón</option>
-        <option value="Línea 5020 / 744 Residencial|1.0">Línea 5020 / 744 Residencial</option>
-        <option value="División en Vidrio Templado 8mm-10mm|0.85">División / Fachada en Vidrio Templado 8mm–10mm</option>
-      </select>
-
-      <label class="lbl-w" for="aluFinish">2. Acabado superficial</label>
-      <select id="aluFinish">
-        <option value="Negro Arquitectónico Mate">Negro Arquitectónico Mate</option>
-        <option value="Anodizado Natural Mate">Anodizado Natural Mate</option>
-        <option value="Blanco Electrostático">Blanco Electrostático</option>
-        <option value="Folio Textura Madera">Folio Textura Madera</option>
-      </select>
-
-      <span class="lbl-w">3. Dimensiones del vano y cantidad</span>
-      <div class="dim-row">
-        <div>
-          <label for="wMeters" style="font-size:12px;color:#CBD5E1;">Ancho (m)</label>
-          <input id="wMeters" type="number" step="0.1" min="0.5" value="2.4">
-        </div>
-        <div>
-          <label for="hMeters" style="font-size:12px;color:#CBD5E1;">Alto (m)</label>
-          <input id="hMeters" type="number" step="0.1" min="0.5" value="2.2">
-        </div>
-        <div>
-          <label for="spanQty" style="font-size:12px;color:#CBD5E1;">N.º de vanos</label>
-          <input id="spanQty" type="number" step="1" min="1" value="4">
-        </div>
-      </div>
-    </div>
-
-    <div class="calc-out">
-      <video autoplay muted loop playsinline preload="metadata" src="https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20261022_042705_33276241-8c58-4a03-b4e8-765d6c616afd.mp4"></video>
-      <div class="calc-out-inner">
-        <div>
-          <span style="font-size:12px;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:#93C5FD;">Estimación Técnica de Material</span>
-          <div class="metric-pair">
-            <div class="metric-tile">
-              <strong id="barsOut">13 tramos</strong>
-              <span style="font-size:13px;color:#CBD5E1;">Perfiles aprox. de 6 metros</span>
+    <form id="aluForm" class="calc-form" action="https://wa.me/573176672709" method="GET" novalidate>
+      <div class="calc-box">
+        <fieldset class="form-group">
+          <legend class="lbl-w">1. Sistema arquitectónico</legend>
+          <div class="radio-2x2">
+            <div>
+              <input class="visually-hidden" type="radio" name="alu_sys" id="as1" value="Serie Monumental Corrediza|1.35" checked>
+              <label class="choice-label" for="as1"><span>Monumental</span><span style="font-size:0.76rem;color:#93C5FD;">Grandes luces</span></label>
             </div>
-            <div class="metric-tile">
-              <strong id="glassOut">21.1 m²</strong>
-              <span style="font-size:13px;color:#CBD5E1;">Área neta de vidrio estimada</span>
+            <div>
+              <input class="visually-hidden" type="radio" name="alu_sys" id="as2" value="Sistema 8025 Ventanería|1.18">
+              <label class="choice-label" for="as2"><span>Serie 8025</span><span style="font-size:0.76rem;color:#93C5FD;">Acústica</span></label>
+            </div>
+            <div>
+              <input class="visually-hidden" type="radio" name="alu_sys" id="as3" value="Línea 5020 / 744 Residencial|1.0">
+              <label class="choice-label" for="as3"><span>5020 / 744</span><span style="font-size:0.76rem;color:#93C5FD;">Residencial</span></label>
+            </div>
+            <div>
+              <input class="visually-hidden" type="radio" name="alu_sys" id="as4" value="División Vidrio Templado 8-10mm|0.85">
+              <label class="choice-label" for="as4"><span>Templado</span><span style="font-size:0.76rem;color:#93C5FD;">8mm–10mm</span></label>
             </div>
           </div>
-          <p id="specNote" style="font-size:14px;color:#E2E8F0;line-height:1.6;margin:16px 0 0;">
-            Envía este cálculo a planta en el Barrio Obrero para cotización exacta por paquete/atado y asignación de bahía de cargue rápido.
-          </p>
-        </div>
-        <button type="button" id="sendAluWa" class="btn btn-light" style="width:100%;font-weight:700;font-size:15px;">
-          Cotizar Paquete y Programar Retiro por WhatsApp →
-        </button>
+        </fieldset>
+
+        <fieldset class="form-group">
+          <legend class="lbl-w">2. Acabado superficial</legend>
+          <div class="finish-2x2">
+            <div>
+              <input class="visually-hidden" type="radio" name="alu_fin" id="af1" value="Negro Arquitectónico Mate" checked>
+              <label class="choice-label" for="af1">Negro Mate</label>
+            </div>
+            <div>
+              <input class="visually-hidden" type="radio" name="alu_fin" id="af2" value="Anodizado Natural">
+              <label class="choice-label" for="af2">Anodizado</label>
+            </div>
+            <div>
+              <input class="visually-hidden" type="radio" name="alu_fin" id="af3" value="Blanco Electrostático">
+              <label class="choice-label" for="af3">Blanco</label>
+            </div>
+            <div>
+              <input class="visually-hidden" type="radio" name="alu_fin" id="af4" value="Folio Madera">
+              <label class="choice-label" for="af4">Madera</label>
+            </div>
+          </div>
+        </fieldset>
+
+        <fieldset class="form-group">
+          <legend class="lbl-w">3. Medidas por vano y cantidad</legend>
+          <div class="dim-row">
+            <div class="dim-field">
+              <label for="wMeters">Ancho (m)</label>
+              <input id="wMeters" name="width_m" class="num-input" type="text" inputmode="decimal" enterkeyhint="next" value="2.4">
+            </div>
+            <div class="dim-field">
+              <label for="hMeters">Alto (m)</label>
+              <input id="hMeters" name="height_m" class="num-input" type="text" inputmode="decimal" enterkeyhint="next" value="2.2">
+            </div>
+            <div class="dim-field">
+              <label for="spanQty">N.º vanos</label>
+              <input id="spanQty" name="spans" class="num-input" type="text" inputmode="numeric" enterkeyhint="done" value="4">
+            </div>
+          </div>
+        </fieldset>
       </div>
-    </div>
+
+      <div class="calc-out" role="status" aria-live="polite">
+        <video autoplay muted loop playsinline preload="metadata" src="https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20261022_042705_33276241-8c58-4a03-b4e8-765d6c616afd.mp4"></video>
+        <div class="calc-out-inner">
+          <div>
+            <span style="font-size:0.75rem;font-weight:700;letter-spacing:0.09em;text-transform:uppercase;color:#93C5FD;">Estimación Técnica de Material</span>
+            <div class="metric-pair">
+              <div class="metric-tile">
+                <strong id="barsOut">13 tramos</strong>
+                <span style="font-size:0.8rem;color:#CBD5E1;">Perfiles aprox. de 6m</span>
+              </div>
+              <div class="metric-tile">
+                <strong id="glassOut">21.1 m²</strong>
+                <span style="font-size:0.8rem;color:#CBD5E1;">Área neta de vidrio</span>
+              </div>
+            </div>
+            <p id="specNote" style="font-size:0.9rem;color:#E2E8F0;margin:1rem 0 0;">
+              Serie Monumental en Negro Arquitectónico Mate. Listo para cotizar por paquete y asignar bahía de cargue en Barrio Obrero.
+            </p>
+          </div>
+          <button type="submit" class="btn btn-light btn-full" style="font-weight:700;">
+            Cotizar y Programar Cargue en WhatsApp →
+          </button>
+        </div>
+      </div>
+    </form>
   </div>
 </section>
 
@@ -298,15 +533,15 @@
   <div class="container loc-grid">
     <div class="loc-card">
       <div>
-        <span class="kicker">Bodega Central y Despacho de Perfilería 6m</span>
-        <h2 style="font-family:'Archivo',sans-serif;font-size:clamp(28px,3.2vw,42px);margin:8px 0 14px;">Carrera 9 # 20-08, Barrio Obrero, Cali</h2>
-        <p style="color:var(--muted);font-size:15px;line-height:1.6;margin:0 0 16px;">
-          Atención directa a talleres de ornamentación, vidrierías e ingenieros residentes en Cali y el suroccidente colombiano.
+        <span class="kicker">Bodega Central y Despacho 6m</span>
+        <h2 style="margin:0.4rem 0 0.75rem;">Carrera 9 # 20-08, Barrio Obrero, Cali</h2>
+        <p style="color:var(--muted);font-size:0.95rem;margin:0 0 0.9rem;">
+          Atención directa a talleres de ornamentación, vidrierías e ingenieros residentes en Cali y el Valle del Cauca.
         </p>
-        <p style="font-size:14px;margin:6px 0;"><strong>WhatsApp Ventas &amp; Despiece:</strong> +57 317 667 2709</p>
-        <p style="font-size:14px;margin:6px 0;"><strong>Conmutador PBX:</strong> (602) 524 3659</p>
+        <p style="font-size:0.9rem;margin:0.35rem 0;"><strong>WhatsApp Ventas &amp; Despiece:</strong> +57 317 667 2709</p>
+        <p style="font-size:0.9rem;margin:0.35rem 0;"><strong>Conmutador PBX:</strong> (602) 524 3659</p>
       </div>
-      <a class="btn btn-dark" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Alumcali+Carrera+9+20-08+Barrio+Obrero+Cali">
+      <a class="btn btn-dark btn-full" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Alumcali+Carrera+9+20-08+Barrio+Obrero+Cali">
         Ver Ubicación en Google Maps ↗
       </a>
     </div>
@@ -327,34 +562,41 @@
 
 <script>
 (function() {
-  const sys = document.getElementById('aluSystem');
-  const fin = document.getElementById('aluFinish');
+  const form = document.getElementById('aluForm');
   const wIn = document.getElementById('wMeters');
   const hIn = document.getElementById('hMeters');
   const qIn = document.getElementById('spanQty');
   const barsOut = document.getElementById('barsOut');
   const glassOut = document.getElementById('glassOut');
   const noteEl = document.getElementById('specNote');
-  const waBtn = document.getElementById('sendAluWa');
 
+  function parseDec(v, fallback) {
+    const n = parseFloat(String(v || '').replace(',', '.'));
+    return Number.isFinite(n) && n > 0 ? n : fallback;
+  }
   function calc() {
-    const w = Math.max(0.5, parseFloat(wIn.value || '2.4'));
-    const h = Math.max(0.5, parseFloat(hIn.value || '2.2'));
-    const q = Math.max(1, parseInt(qIn.value || '1', 10));
-    const factor = parseFloat(sys.value.split('|')[1] || '1.15');
-    const sysName = sys.value.split('|')[0];
+    const sysEl = form.querySelector('input[name="alu_sys"]:checked');
+    const finEl = form.querySelector('input[name="alu_fin"]:checked');
+    const sysRaw = sysEl ? sysEl.value : 'Serie Monumental|1.35';
+    const sysName = sysRaw.split('|')[0];
+    const factor = parseFloat(sysRaw.split('|')[1] || '1.2');
+    const finish = finEl ? finEl.value : 'Negro Arquitectónico Mate';
+    const w = Math.max(0.4, parseDec(wIn.value, 2.4));
+    const h = Math.max(0.4, parseDec(hIn.value, 2.2));
+    const q = Math.max(1, Math.round(parseDec(qIn.value, 4)));
     const perimeterPerSpan = (2 * (w + h)) + (2 * h);
-    const totalLinearM = perimeterPerSpan * q * factor;
-    const bars6m = Math.max(2, Math.ceil(totalLinearM / 5.8));
+    const bars6m = Math.max(2, Math.ceil((perimeterPerSpan * q * factor) / 5.8));
     const areaM2 = (w * h * q).toFixed(1);
     barsOut.textContent = bars6m + ' tramos';
     glassOut.textContent = areaM2 + ' m²';
-    noteEl.textContent = sysName + ' en acabado ' + fin.value + ' (' + q + ' vanos de ' + w + 'm × ' + h + 'm). Listo para cotizar y programar cargue sin fila en Carrera 9.';
-    return { sysName, finish: fin.value, w, h, q, bars6m, areaM2 };
+    noteEl.textContent = sysName + ' en ' + finish + ' (' + q + ' vanos de ' + w + 'm × ' + h + 'm). Listo para cotizar y asignar bahía de cargue sin fila.';
+    return { sysName, finish, w, h, q, bars6m, areaM2 };
   }
 
-  [sys, fin, wIn, hIn, qIn].forEach(el => el.addEventListener('input', calc));
-  waBtn.addEventListener('click', () => {
+  form.addEventListener('change', calc);
+  [wIn, hIn, qIn].forEach(el => el.addEventListener('input', calc));
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
     const d = calc();
     const msg = 'Hola Alumcali S.A.S., solicito cotización y turno de cargue para: ' + d.sysName +
       ' (' + d.finish + ') — ' + d.q + ' vanos de ' + d.w + 'm x ' + d.h + 'm (~' + d.bars6m +
