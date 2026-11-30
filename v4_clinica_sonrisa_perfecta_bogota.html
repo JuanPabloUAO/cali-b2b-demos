@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Clínica Odontológica Sonrisa Perfecta | Alta Estética Dental en Bogotá</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  html, body {
+    background: #071914;
+    color: #F6F3EC;
+    margin: 0;
+    padding: 0;
+    max-width: 100%;
+    overflow-x: clip;
+    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  :root {
+    --emerald-deep: #071914;
+    --emerald-mid: #0E2A22;
+    --porcelain: #F7F4EE;
+    --sage-card: #EBE8DF;
+    --ink-dark: #10201B;
+    --gold: #C9A96E;
+    --muted-light: rgba(246, 243, 236, 0.76);
+    --muted-dark: #4A5A54;
+  }
+  a { color: inherit; text-decoration: none; }
+  .container { width: min(1220px, calc(100% - 40px)); margin: 0 auto; }
+
+  /* Floating Pill Navigation (wild-pill-hero inspired) */
+  .nav-wrap {
+    position: fixed; top: 18px; left: 0; right: 0; z-index: 50;
+    display: flex; justify-content: center; padding: 0 16px;
+  }
+  .nav-pill {
+    width: min(1120px, 100%);
+    display: flex; align-items: center; justify-content: space-between; gap: 16px;
+    padding: 10px 14px 10px 20px;
+    border-radius: 999px;
+    background: rgba(7, 25, 20, 0.72);
+    backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
+    border: 1px solid rgba(201, 169, 110, 0.24);
+    box-shadow: 0 18px 48px rgba(0, 0, 0, 0.28);
+  }
+  .brand { display: flex; align-items: center; gap: 11px; font-weight: 600; font-size: 14.5px; letter-spacing: -0.01em; min-width: 0; }
+  .brand-mark {
+    width: 32px; height: 32px; border-radius: 50%; flex-shrink: 0;
+    background: radial-gradient(circle at 30% 30%, #E5C992, #9E7B42);
+    display: grid; place-items: center; color: #071914; font-family: 'Cormorant Garamond', serif; font-weight: 700; font-size: 18px;
+  }
+  .brand-text { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .nav-links { display: flex; align-items: center; gap: 26px; font-size: 13.5px; color: var(--muted-light); }
+  .nav-links a:hover { color: #FFFFFF; }
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 9px;
+    min-height: 44px; padding: 11px 22px; border-radius: 999px;
+    font-size: 13.5px; font-weight: 600; cursor: pointer; border: none;
+    transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.24s ease, background 0.24s ease;
+    white-space: nowrap;
+  }
+  .btn:hover { transform: translateY(-1.5px); }
+  .btn-gold {
+    background: linear-gradient(135deg, #DFC28B 0%, #B89152 100%);
+    color: #071914;
+    box-shadow: 0 10px 28px rgba(201, 169, 110, 0.28);
+  }
+  .btn-glass {
+    background: rgba(255, 255, 255, 0.09);
+    color: #F6F3EC;
+    border: 1px solid rgba(255, 255, 255, 0.22);
+  }
+
+  /* Cinematic Hero */
+  .hero {
+    position: relative; min-height: 100svh; display: flex; align-items: flex-end;
+    padding: 132px 0 68px; overflow: hidden; background: var(--emerald-deep);
+  }
+  .hero-video {
+    position: absolute; inset: 0; width: 100%; height: 100%;
+    object-fit: cover; object-position: center; opacity: 0.78;
+    filter: saturate(1.04) contrast(1.03);
+  }
+  .hero-scrim {
+    position: absolute; inset: 0;
+    background:
+      radial-gradient(80% 65% at 72% 36%, rgba(7, 25, 20, 0.14) 0%, rgba(7, 25, 20, 0.72) 78%),
+      linear-gradient(180deg, rgba(7, 25, 20, 0.55) 0%, rgba(7, 25, 20, 0.32) 42%, rgba(7, 25, 20, 0.94) 100%);
+  }
+  .hero-grid {
+    position: relative; z-index: 2;
+    display: grid; grid-template-columns: 1.25fr 0.75fr; gap: 36px; align-items: end;
+  }
+  .eyebrow {
+    display: inline-flex; align-items: center; gap: 10px;
+    padding: 7px 14px; border-radius: 999px;
+    background: rgba(201, 169, 110, 0.14); border: 1px solid rgba(201, 169, 110, 0.34);
+    color: #EAD2A4; font-size: 12px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase;
+    margin-bottom: 22px;
+  }
+  .pulse-dot { width: 8px; height: 8px; border-radius: 50%; background: #4ADE80; box-shadow: 0 0 0 5px rgba(74, 222, 128, 0.2); }
+  h1 {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-weight: 600;
+    font-size: clamp(52px, 6.3vw, 84px);
+    line-height: 0.98;
+    letter-spacing: -0.03em;
+    margin: 0 0 22px;
+    color: #FAF7F0;
+  }
+  h1 em { font-style: italic; font-weight: 500; color: #E7CCA0; }
+  .hero-lead {
+    font-size: clamp(16px, 1.35vw, 18.5px); line-height: 1.62;
+    color: var(--muted-light); max-width: 54ch; margin: 0 0 30px;
+  }
+  .hero-actions { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; }
+  .hero-proof-card {
+    background: rgba(11, 34, 27, 0.76);
+    backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    border-radius: 24px; padding: 26px;
+  }
+  .proof-score { display: flex; align-items: baseline; gap: 10px; margin-bottom: 10px; }
+  .proof-score strong { font-family: 'Cormorant Garamond', serif; font-size: 46px; line-height: 1; color: #EAD2A4; }
+  .proof-meta { font-size: 13px; color: var(--muted-light); line-height: 1.55; margin: 0 0 18px; }
+  .proof-pills { display: flex; flex-wrap: wrap; gap: 8px; }
+  .proof-pills span {
+    font-size: 11.5px; padding: 6px 11px; border-radius: 999px;
+    background: rgba(255, 255, 255, 0.07); border: 1px solid rgba(255, 255, 255, 0.12);
+  }
+
+  /* Light Porcelain Editorial Section */
+  .section-light { background: var(--porcelain); color: var(--ink-dark); padding: 96px 0; }
+  .section-header { display: flex; justify-content: space-between; align-items: flex-end; gap: 28px; margin-bottom: 52px; flex-wrap: wrap; }
+  .kicker-dark { font-size: 12px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: #7C5D2B; display: block; margin-bottom: 10px; }
+  h2 {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-size: clamp(36px, 4.4vw, 58px); line-height: 1.04; letter-spacing: -0.025em; margin: 0;
+  }
+  .pillars-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px; }
+  .pillar-card {
+    background: #FFFFFF; border: 1px solid rgba(16, 32, 27, 0.08);
+    border-radius: 24px; padding: 30px;
+    display: flex; flex-direction: column; justify-content: space-between; gap: 18px;
+    box-shadow: 0 16px 40px rgba(16, 32, 27, 0.04);
+  }
+  .pillar-num { font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 28px; color: #8B6934; }
+  .pillar-card h3 { font-size: 20px; margin: 0 0 8px; letter-spacing: -0.015em; }
+  .pillar-card p { font-size: 14.5px; line-height: 1.6; color: var(--muted-dark); margin: 0; }
+
+  /* Interactive Smile & Financing Simulator */
+  .sim-section { background: var(--emerald-mid); color: #F6F3EC; padding: 96px 0; position: relative; overflow: hidden; }
+  .sim-layout { display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 36px; align-items: stretch; }
+  .sim-panel {
+    background: rgba(7, 25, 20, 0.82);
+    border: 1px solid rgba(201, 169, 110, 0.28);
+    border-radius: 28px; padding: 34px;
+  }
+  .field-label { display: block; font-size: 12.5px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: #EAD2A4; margin: 18px 0 8px; }
+  .field-label:first-child { margin-top: 0; }
+  select, input[type="text"] {
+    width: 100%; min-height: 48px; padding: 12px 16px; border-radius: 14px;
+    background: rgba(255, 255, 255, 0.07); border: 1px solid rgba(255, 255, 255, 0.18);
+    color: #FFFFFF; font-family: inherit; font-size: 15px;
+  }
+  select option { background: #0B241D; color: #FFFFFF; }
+  .term-row { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+  .term-btn {
+    min-height: 44px; border-radius: 12px; border: 1px solid rgba(255, 255, 255, 0.18);
+    background: rgba(255, 255, 255, 0.05); color: #F6F3EC; font-weight: 600; font-size: 13px; cursor: pointer;
+  }
+  .term-btn.active { background: #DFC28B; color: #071914; border-color: #DFC28B; }
+  .quote-result {
+    background: linear-gradient(160deg, rgba(201, 169, 110, 0.16), rgba(7, 25, 20, 0.92));
+    border: 1px solid rgba(201, 169, 110, 0.36);
+    border-radius: 28px; padding: 34px;
+    display: flex; flex-direction: column; justify-content: space-between; gap: 20px;
+  }
+  .price-big { font-family: 'Cormorant Garamond', serif; font-size: clamp(42px, 4.8vw, 64px); line-height: 1; color: #F7E2B8; margin: 8px 0; }
+  .scanner-preview {
+    position: relative; border-radius: 18px; overflow: hidden; height: 150px;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+  }
+  .scanner-preview video { width: 100%; height: 100%; object-fit: cover; }
+  .scanner-caption {
+    position: absolute; inset: 0; display: flex; align-items: flex-end; padding: 14px 16px;
+    background: linear-gradient(180deg, transparent, rgba(7, 25, 20, 0.86));
+    font-size: 12.5px; font-weight: 600;
+  }
+
+  /* Location & Google Maps Section */
+  .map-grid { display: grid; grid-template-columns: 0.9fr 1.1fr; gap: 28px; align-items: stretch; }
+  .loc-card {
+    background: #FFFFFF; border-radius: 24px; padding: 32px;
+    border: 1px solid rgba(16, 32, 27, 0.08);
+    display: flex; flex-direction: column; justify-content: space-between; gap: 18px;
+  }
+  .map-frame {
+    border-radius: 24px; overflow: hidden; min-height: 340px;
+    border: 1px solid rgba(16, 32, 27, 0.1); background: #E5E2D9;
+  }
+  .map-frame iframe { width: 100%; height: 100%; min-height: 340px; border: 0; display: block; }
+
+  /* Studio Footer */
+  footer {
+    background: #05120E; color: rgba(246, 243, 236, 0.72);
+    padding: 40px 0; border-top: 1px solid rgba(201, 169, 110, 0.18); font-size: 13.5px;
+  }
+  .footer-row { display: flex; justify-content: space-between; align-items: center; gap: 18px; flex-wrap: wrap; }
+  .studio-sig a { color: #EAD2A4; font-weight: 600; border-bottom: 1px solid rgba(234, 210, 164, 0.4); padding-bottom: 2px; }
+
+  @media (max-width: 900px) {
+    .nav-links { display: none; }
+    .nav-pill { padding: 8px 10px 8px 14px; gap: 10px; }
+    .nav-pill .btn { padding: 9px 14px; font-size: 12.5px; min-height: 40px; }
+    .brand { font-size: 13.5px; gap: 8px; }
+    .hero { padding: 112px 0 52px; }
+    h1 { font-size: clamp(36px, 9.2vw, 48px); }
+    .hero-grid, .pillars-grid, .sim-layout, .map-grid { grid-template-columns: 1fr; }
+    .term-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .section-light, .sim-section { padding: 68px 0; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+  }
+</style>
+</head>
+<body>
+
+<header class="nav-wrap">
+  <nav class="nav-pill" aria-label="Navegación principal">
+    <a href="#" class="brand">
+      <span class="brand-mark">S</span>
+      <span class="brand-text">Sonrisa Perfecta · Bogotá</span>
+    </a>
+    <div class="nav-links">
+      <a href="#especialidades">Especialidades 3D</a>
+      <a href="#simulador">Simulador de Cuotas</a>
+      <a href="#ubicacion">Sede Chapinero / Chicó</a>
+    </div>
+    <a class="btn btn-gold" href="https://wa.me/573104558920?text=Hola%20Cl%C3%ADnica%20Sonrisa%20Perfecta%2C%20deseo%20agendar%20mi%20valoraci%C3%B3n%20con%20escaneo%203D.">
+      Agendar Valoración
+    </a>
+  </nav>
+</header>
+
+<section class="hero">
+  <video class="hero-video" autoplay muted loop playsinline preload="metadata" src="https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20261029_084141_6ac02cf2-9847-4e03-9a9c-81a4ec81dd93.mp4"></video>
+  <div class="hero-scrim"></div>
+  <div class="container hero-grid">
+    <div>
+      <div class="eyebrow"><span class="pulse-dot"></span> Escaneo Intraoral 3D · Chapinero &amp; Chicó</div>
+      <h1>Arquitectura dental que <em>armoniza</em> tu expresión natural.</h1>
+      <p class="hero-lead">
+        Rehabilitación oral, carillas cerámicas ultrafinas e implantología guiada sin moldes incómodos. Simula tu plan de inversión en segundos y agenda tu valoración prioritaria en Bogotá.
+      </p>
+      <div class="hero-actions">
+        <a class="btn btn-gold" href="#simulador">Simular Tratamiento y Cuotas</a>
+        <a class="btn btn-glass" href="https://wa.me/573104558920?text=Hola%20Cl%C3%ADnica%20Sonrisa%20Perfecta%2C%20quiero%20consultar%20disponibilidad%20esta%20semana.">WhatsApp Directo · 310 455 8920</a>
+      </div>
+    </div>
+    <aside class="hero-proof-card" aria-label="Reputación verificada en Bogotá">
+      <div class="proof-score">
+        <strong>4.7 ★</strong>
+        <span>Calificación verificada en Google Maps · Bogotá D.C.</span>
+      </div>
+      <p class="proof-meta">
+        Atención clínica personalizada por especialistas en rehabilitación estética, oclusión e implantología digital con planes de financiación directa.
+      </p>
+      <div class="proof-pills">
+        <span>Cero pastas de impresión</span>
+        <span>Diseño Digital DSD</span>
+        <span>Financiación hasta 12 meses</span>
+      </div>
+    </aside>
+  </div>
+</section>
+
+<section id="especialidades" class="section-light">
+  <div class="container">
+    <div class="section-header">
+      <div>
+        <span class="kicker-dark">Protocolo Clínico de Precisión</span>
+        <h2>Tres pilares para una sonrisa longeva y natural.</h2>
+      </div>
+      <a class="btn btn-gold" href="#simulador">Calcular presupuesto estimado →</a>
+    </div>
+    <div class="pillars-grid">
+      <article class="pillar-card">
+        <span class="pillar-num">01 / Diagnóstico</span>
+        <div>
+          <h3>Escaneo Intraoral 3D Indoloro</h3>
+          <p>Capturamos la topografía exacta de tu sonrisa en 90 segundos sin moldes tradicionales, proyectando el resultado estético antes de iniciar.</p>
+        </div>
+      </article>
+      <article class="pillar-card">
+        <span class="pillar-num">02 / Alta Estética</span>
+        <div>
+          <h3>Lentes Cerámicos E.max &amp; Resina</h3>
+          <p>Micro-estratificación translúcida personalizada al tono de tu piel y proporción facial, preservando la estructura dental sana.</p>
+        </div>
+      </article>
+      <article class="pillar-card">
+        <span class="pillar-num">03 / Función</span>
+        <div>
+          <h3>Implantología &amp; Ortodoncia Invisible</h3>
+          <p>Implantes biocompatibles guiados por tomografía 3D y alineadores transparentes con seguimiento programado sin esperas en sala.</p>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="simulador" class="sim-section" data-interactive="smile-simulator">
+  <div class="container sim-layout">
+    <div class="sim-panel">
+      <span class="kicker-dark" style="color:#EAD2A4;">Transparencia Antes de tu Cita</span>
+      <h2 style="margin-bottom:10px;">Simulador de inversión y financiación directa.</h2>
+      <p style="color:var(--muted-light);font-size:14.5px;margin:0 0 22px;">
+        Selecciona el tratamiento de tu interés y el plazo deseado para enviar tu pre-solicitud directa al equipo de admisiones en Bogotá.
+      </p>
+
+      <label class="field-label" for="treatSelect">1. Tratamiento principal</label>
+      <select id="treatSelect">
+        <option value="Diseño de Sonrisa en Resina de Alta Estética|1850000">Diseño de Sonrisa en Resina Alta Estética (Bordes / 6–8 dientes)</option>
+        <option value="Lentes Cerámicos Ultrafinos E.max (Arcada Estética)|4900000">Lentes Cerámicos Ultrafinos E.max (Alta Longevidad)</option>
+        <option value="Implante Dental de Titanio + Corona Zirconio|3200000">Implante Dental Guiado 3D + Corona en Zirconio</option>
+        <option value="Ortodoncia con Alineadores Transparentes|3600000">Ortodoncia Digital con Alineadores Transparentes</option>
+      </select>
+
+      <span class="field-label">2. Modalidad de pago preferida</span>
+      <div class="term-row" role="group" aria-label="Plazo de pago">
+        <button type="button" class="term-btn" data-months="1">Contado (-8%)</button>
+        <button type="button" class="term-btn active" data-months="3">3 Cuotas</button>
+        <button type="button" class="term-btn" data-months="6">6 Cuotas</button>
+        <button type="button" class="term-btn" data-months="12">12 Cuotas</button>
+      </div>
+
+      <label class="field-label" for="patientName">3. Tu nombre (opcional para personalizar reserva)</label>
+      <input id="patientName" type="text" placeholder="Ej. Camila Restrepo">
+    </div>
+
+    <div class="quote-result">
+      <div>
+        <span style="font-size:12px;text-transform:uppercase;letter-spacing:0.1em;color:#EAD2A4;font-weight:600;">Cuota estimada referencial</span>
+        <div class="price-big" id="monthlyOut">$616.000 COP / mes</div>
+        <p id="totalOut" style="color:var(--muted-light);font-size:14px;margin:0;">
+          Plan a 3 cuotas sin interés directo · Valor base referencial: $1.850.000 COP (sujeto a valoración clínica 3D).
+        </p>
+      </div>
+
+      <div class="scanner-preview">
+        <video autoplay muted loop playsinline preload="metadata" src="https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20260815_034306_165449ef-7d2e-4e81-850f-1939c5cb442d.mp4"></video>
+        <div class="scanner-caption">Incluye Escaneo Digital 3D en tu cita de valoración inicial</div>
+      </div>
+
+      <button type="button" id="sendSmileWa" class="btn btn-gold" style="width:100%;font-size:15px;">
+        Reservar Valoración Prioritaria por WhatsApp →
+      </button>
+    </div>
+  </div>
+</section>
+
+<section id="ubicacion" class="section-light">
+  <div class="container map-grid">
+    <div class="loc-card">
+      <div>
+        <span class="kicker-dark">Ubicación &amp; Contacto Directo</span>
+        <h2 style="font-size:clamp(30px,3.4vw,44px);margin-bottom:14px;">Chapinero / Chicó, Bogotá D.C.</h2>
+        <p style="color:var(--muted-dark);font-size:15px;line-height:1.65;margin:0 0 18px;">
+          Consultorios equipados con radiología digital y escáner 3D en la zona norte-oriental de Bogotá, con parqueadero cercano y confirmación inmediata por WhatsApp.
+        </p>
+        <p style="font-size:14px;margin:6px 0;"><strong>WhatsApp Admisiones:</strong> +57 310 455 8920</p>
+        <p style="font-size:14px;margin:6px 0;"><strong>PBX Fijo Bogotá:</strong> (601) 642 3310</p>
+        <p style="font-size:14px;margin:6px 0;"><strong>Horario:</strong> Lunes a Viernes 8:00 a.m. – 6:30 p.m. · Sábados 8:00 a.m. – 2:00 p.m.</p>
+      </div>
+      <a class="btn btn-gold" style="background:#10201B;color:#F7F4EE;" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Clinica+Odontologica+Sonrisa+Perfecta+Chapinero+Chico+Bogota">
+        Abrir ubicación en Google Maps ↗
+      </a>
+    </div>
+    <div class="map-frame">
+      <iframe title="Mapa Clínica Odontológica Sonrisa Perfecta Bogotá" loading="lazy" src="https://maps.google.com/maps?q=Chico%20Chapinero%20Bogota%20Colombia&t=&z=14&ie=UTF8&iwloc=&output=embed"></iframe>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container footer-row">
+    <div>© 2026 Clínica Odontológica Sonrisa Perfecta · Bogotá D.C., Colombia. Todos los derechos reservados.</div>
+    <div class="studio-sig">
+      Diseño e Ingeniería Web por <a href="https://juanpablouao.github.io/cali-b2b-demos/portafolio_juan_pablo_campo.html" target="_blank" rel="noopener">Ing. Juan Campo | Autómata Studio</a> · <a href="https://wa.me/573224994643?text=Hola%20Ing.%20Juan%20Campo%2C%20vi%20un%20sitio%20de%20Aut%C3%B3mata%20Studio%20y%20deseo%20informaci%C3%B3n." target="_blank" rel="noopener">Contacto</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function() {
+  const sel = document.getElementById('treatSelect');
+  const btns = document.querySelectorAll('.term-btn');
+  const monthlyOut = document.getElementById('monthlyOut');
+  const totalOut = document.getElementById('totalOut');
+  const nameIn = document.getElementById('patientName');
+  const waBtn = document.getElementById('sendSmileWa');
+  let months = 3;
+
+  function fmt(n) {
+    return '$' + Math.round(n).toLocaleString('es-CO') + ' COP';
+  }
+  function render() {
+    const parts = sel.value.split('|');
+    const label = parts[0];
+    const base = parseFloat(parts[1] || '1850000');
+    let total = base;
+    if (months === 1) total = base * 0.92;
+    else if (months === 6) total = base * 1.04;
+    else if (months === 12) total = base * 1.09;
+    const perMonth = total / months;
+    monthlyOut.textContent = months === 1 ? fmt(total) + ' contado' : fmt(perMonth) + ' / mes';
+    totalOut.textContent = (months === 1 ? 'Beneficio -8% pago de contado · ' : 'Plan estimado a ' + months + ' cuotas · ') +
+      'Total referencial: ' + fmt(total) + ' (confirmado tras escaneo 3D).';
+  }
+  btns.forEach(b => b.addEventListener('click', () => {
+    btns.forEach(x => x.classList.remove('active'));
+    b.classList.add('active');
+    months = parseInt(b.dataset.months, 10);
+    render();
+  }));
+  sel.addEventListener('change', render);
+  waBtn.addEventListener('click', () => {
+    const label = sel.value.split('|')[0];
+    const who = nameIn.value.trim() ? ('Soy ' + nameIn.value.trim() + '. ') : '';
+    const msg = 'Hola Clínica Sonrisa Perfecta, ' + who + 'simulé en su web el tratamiento "' + label + '" (' +
+      (months === 1 ? 'pago de contado' : months + ' cuotas') + ') y deseo agendar valoración 3D en Chapinero/Chicó.';
+    window.open('https://wa.me/573104558920?text=' + encodeURIComponent(msg), '_blank');
+  });
+  render();
+})();
+</script>
+</body>
+</html>
