@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>Multinacional De Repuestos Cali | Motor, Suspensión y Flotas Multimarca</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -13,146 +13,375 @@
     color: #F4F4F6;
     margin: 0;
     padding: 0;
-    max-width: 100%;
-    overflow-x: clip;
     font-family: 'Space Grotesk', -apple-system, BlinkMacSystemFont, sans-serif;
-    -webkit-font-smoothing: antialiased;
+    line-height: 1.55;
   }
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5rem;
+    scroll-padding-bottom: calc(2rem + env(safe-area-inset-bottom, 0px));
+  }
+  
   *, *::before, *::after { box-sizing: border-box; }
+  img, video, iframe { max-inline-size: 100%; display: block; }
+  body { overflow-wrap: break-word; -webkit-font-smoothing: antialiased; }
+  a, code { overflow-wrap: anywhere; }
+  h1, h2, h3 { text-wrap: balance; }
+  p, li { text-wrap: pretty; }
+  fieldset { border: 0; margin: 0; padding: 0; min-inline-size: 0; }
+  legend { padding: 0; }
+  .visually-hidden {
+    position: absolute;
+    clip-path: inset(50%);
+    overflow: hidden;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    padding: 0;
+    border: 0;
+    white-space: nowrap;
+  }
+  :focus-visible { outline: 3px solid currentColor; outline-offset: 2px; }
+
   :root {
     --obsidian: #050507;
     --gunmetal: #0E1015;
     --card-dark: #141720;
     --ember: #FF5526;
     --chrome: #A1A1AA;
-    --border-spec: rgba(255, 255, 255, 0.12);
+    --border-spec: rgba(255, 255, 255, 0.14);
+    --tap-min: 48px;
   }
+  @media (pointer: coarse) { :root { --tap-min: 52px; } }
   a { color: inherit; text-decoration: none; }
-  .container { width: min(1220px, calc(100% - 40px)); margin: 0 auto; }
+  .container { width: min(100% - 2rem, 76rem); margin-inline: auto; }
 
+  /* MOBILE-FIRST HEADER */
   .nav-bar {
-    position: fixed; top: 0; left: 0; right: 0; z-index: 45;
-    background: rgba(5, 5, 7, 0.8); backdrop-filter: blur(16px);
-    border-bottom: 1px solid var(--border-spec); padding: 14px 0;
+    position: sticky;
+    top: 0;
+    z-index: 45;
+    background: rgba(5, 5, 7, 0.9);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border-bottom: 1px solid var(--border-spec);
+    padding: max(0.65rem, env(safe-area-inset-top, 0px)) 0 0.65rem;
   }
-  .nav-inner { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
-  .logo { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 16px; letter-spacing: -0.02em; }
+  .nav-inner {
+    display: flex;
+    flex-wrap: nowrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+  }
+  .logo {
+    display: flex;
+    align-items: center;
+    gap: 0.55rem;
+    font-weight: 700;
+    font-size: 0.86rem;
+    min-inline-size: 0;
+    flex: 1 1 auto;
+    line-height: 1.15;
+  }
+  .brand-sub { display: block; font-size: 0.7rem; color: #FF8563; font-weight: 600; }
   .logo-ring {
-    width: 32px; height: 32px; border-radius: 50%;
-    border: 2px solid var(--ember); box-shadow: 0 0 16px rgba(255, 85, 38, 0.45);
-    display: grid; place-items: center; font-size: 12px; font-weight: 700; color: var(--ember); flex-shrink: 0;
+    width: 2.15rem;
+    height: 2.15rem;
+    border-radius: 50%;
+    border: 2px solid var(--ember);
+    box-shadow: 0 0 14px rgba(255, 85, 38, 0.42);
+    display: grid;
+    place-items: center;
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: var(--ember);
+    flex-shrink: 0;
   }
-  .nav-links { display: flex; gap: 24px; font-size: 13.5px; color: var(--chrome); }
-  .nav-links a:hover { color: #FFFFFF; }
+  .nav-links { display: none; }
+
   .btn {
-    display: inline-flex; align-items: center; justify-content: center; gap: 8px;
-    min-height: 44px; padding: 11px 22px; border-radius: 999px;
-    font-size: 13.5px; font-weight: 700; cursor: pointer; border: none;
-    transition: transform 0.22s ease, box-shadow 0.22s ease; white-space: nowrap;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    min-block-size: var(--tap-min);
+    min-inline-size: var(--tap-min);
+    padding: 0.72rem 1.15rem;
+    border-radius: 999px;
+    font-family: inherit;
+    font-size: 0.94rem;
+    font-weight: 700;
+    cursor: pointer;
+    border: none;
+    text-align: center;
+    transition: transform 0.2s ease;
   }
-  .btn:hover { transform: translateY(-1.5px); }
+  .btn:hover { transform: translateY(-1px); }
+  .btn-nav { padding: 0.55rem 0.9rem; font-size: 0.82rem; min-block-size: 44px; flex-shrink: 0; }
   .btn-ember {
     background: linear-gradient(135deg, #FF6A3D 0%, #E63B11 100%);
-    color: #FFFFFF; box-shadow: 0 10px 30px rgba(255, 85, 38, 0.35);
+    color: #FFFFFF;
+    box-shadow: 0 10px 28px rgba(255, 85, 38, 0.34);
   }
   .btn-chrome {
-    background: rgba(255, 255, 255, 0.07); color: #F4F4F6;
-    border: 1px solid rgba(255, 255, 255, 0.2);
+    background: rgba(255, 255, 255, 0.08);
+    color: #F4F4F6;
+    border: 1px solid rgba(255, 255, 255, 0.22);
   }
+  .btn-full { inline-size: 100%; }
 
-  /* Eclipse Ring Automotive Hero */
+  /* MOBILE-FIRST HERO */
   .hero {
-    position: relative; min-height: 96svh; display: flex; align-items: flex-end;
-    padding: 130px 0 72px; overflow: hidden; background: var(--obsidian);
+    position: relative;
+    min-block-size: calc(100dvh - 4rem);
+    display: flex;
+    align-items: flex-end;
+    padding: 2.25rem 0 3rem;
+    background: var(--obsidian);
   }
   .hero-video {
-    position: absolute; inset: 0; width: 100%; height: 100%;
-    object-fit: cover; object-position: center center; opacity: 0.96;
-    filter: brightness(1.28) saturate(1.18);
+    position: absolute;
+    inset: 0;
+    inline-size: 100%;
+    block-size: 100%;
+    object-fit: cover;
+    opacity: 0.95;
+    filter: brightness(1.26) saturate(1.16);
   }
   .hero-vignette {
-    position: absolute; inset: 0;
+    position: absolute;
+    inset: 0;
     background:
-      radial-gradient(75% 60% at 58% 34%, rgba(5, 5, 7, 0.02) 0%, rgba(5, 5, 7, 0.68) 82%),
-      linear-gradient(180deg, rgba(5, 5, 7, 0.22) 0%, rgba(5, 5, 7, 0.92) 100%);
+      radial-gradient(75% 60% at 55% 32%, rgba(5, 5, 7, 0.05) 0%, rgba(5, 5, 7, 0.72) 82%),
+      linear-gradient(180deg, rgba(5, 5, 7, 0.28) 0%, rgba(5, 5, 7, 0.94) 100%);
   }
-  .hero-wrap { position: relative; z-index: 2; display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 36px; align-items: end; }
+  .hero-wrap {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    gap: 1.75rem;
+  }
   .badge-spec {
-    display: inline-flex; align-items: center; gap: 8px;
-    padding: 6px 14px; border-radius: 999px;
-    background: rgba(255, 85, 38, 0.14); border: 1px solid rgba(255, 85, 38, 0.4);
-    color: #FF8563; font-size: 12px; font-weight: 600; letter-spacing: 0.07em; text-transform: uppercase;
-    margin-bottom: 18px;
+    display: inline-flex;
+    align-items: center;
+    padding: 0.4rem 0.8rem;
+    border-radius: 999px;
+    background: rgba(255, 85, 38, 0.15);
+    border: 1px solid rgba(255, 85, 38, 0.42);
+    color: #FF8563;
+    font-size: 0.74rem;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    margin-block-end: 0.9rem;
   }
   h1 {
-    font-size: clamp(48px, 6.2vw, 82px); font-weight: 700;
-    line-height: 0.97; letter-spacing: -0.04em; margin: 0 0 20px;
+    font-size: clamp(2.15rem, 1.35rem + 4.2vw, 5.05rem);
+    font-weight: 700;
+    line-height: 1.0;
+    letter-spacing: -0.038em;
+    margin: 0 0 1rem;
   }
   h1 em {
-    font-family: 'Instrument Serif', Georgia, serif; font-weight: 400; font-style: italic;
-    color: #FF7854; letter-spacing: -0.01em; padding-right: 4px;
+    font-family: 'Instrument Serif', Georgia, serif;
+    font-weight: 400;
+    font-style: italic;
+    color: #FF7854;
+    letter-spacing: -0.01em;
+    padding-inline-end: 0.15rem;
   }
-  .hero-copy { font-size: clamp(16px, 1.3vw, 18px); line-height: 1.6; color: #B4B4BE; max-width: 54ch; margin: 0 0 28px; }
+  .hero-copy { font-size: clamp(0.98rem, 0.92rem + 0.3vw, 1.12rem); color: #C4C4CE; margin: 0 0 1.35rem; max-inline-size: 54ch; }
+  .hero-btns { display: flex; flex-direction: column; gap: 0.75rem; }
+
   .brands-strip {
-    background: rgba(20, 23, 32, 0.82); backdrop-filter: blur(16px);
-    border: 1px solid var(--border-spec); border-radius: 22px; padding: 26px;
+    background: rgba(20, 23, 32, 0.85);
+    backdrop-filter: blur(14px);
+    border: 1px solid var(--border-spec);
+    border-radius: 1.2rem;
+    padding: 1.25rem;
   }
-  .brand-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+  .brand-chips { display: flex; flex-wrap: wrap; gap: 0.45rem; margin-block-start: 0.75rem; }
   .brand-chips span {
-    padding: 7px 12px; border-radius: 10px; font-size: 12.5px; font-weight: 600;
-    background: rgba(255, 255, 255, 0.06); border: 1px solid rgba(255, 255, 255, 0.12);
+    padding: 0.38rem 0.7rem;
+    border-radius: 0.55rem;
+    font-size: 0.78rem;
+    font-weight: 600;
+    background: rgba(255, 255, 255, 0.07);
+    border: 1px solid rgba(255, 255, 255, 0.14);
   }
 
-  /* Instant Vehicle Part Finder */
-  .finder-sec { padding: 92px 0; background: var(--gunmetal); border-top: 1px solid var(--border-spec); }
-  .finder-grid { display: grid; grid-template-columns: 1.08fr 0.92fr; gap: 30px; align-items: stretch; }
+  /* MOBILE-FIRST VEHICLE FINDER (@container) */
+  .finder-sec {
+    padding: 3.75rem 0;
+    background: var(--gunmetal);
+    border-top: 1px solid var(--border-spec);
+    container: part-finder / inline-size;
+  }
+  h2 {
+    font-size: clamp(1.8rem, 1.3rem + 2.2vw, 3.15rem);
+    line-height: 1.06;
+    letter-spacing: -0.03em;
+    margin: 0.4rem 0 1.35rem;
+  }
+  .finder-form {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.25rem;
+  }
   .finder-card {
-    background: var(--card-dark); border: 1px solid var(--border-spec);
-    border-radius: 24px; padding: 32px;
+    background: var(--card-dark);
+    border: 1px solid var(--border-spec);
+    border-radius: 1.25rem;
+    padding: 1.25rem;
+    min-inline-size: 0;
   }
-  .lbl { display: block; font-size: 12px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #FF8563; margin: 16px 0 8px; }
-  .lbl:first-child { margin-top: 0; }
-  select, input[type="text"] {
-    width: 100%; min-height: 48px; padding: 12px 15px; border-radius: 12px;
-    background: rgba(255, 255, 255, 0.06); border: 1px solid rgba(255, 255, 255, 0.16);
-    color: #FFFFFF; font-family: inherit; font-size: 15px;
+  .form-group { margin-block-end: 1.3rem; min-inline-size: 0; }
+  .form-group:last-child { margin-block-end: 0; }
+  .lbl {
+    display: block;
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: #FF8563;
+    margin-block-end: 0.55rem;
   }
-  select option { background: #141720; color: #FFFFFF; }
-  .fleet-toggle {
-    display: flex; align-items: center; justify-content: space-between; gap: 12px;
-    margin-top: 18px; padding: 14px 16px; border-radius: 14px;
-    background: rgba(255, 85, 38, 0.1); border: 1px solid rgba(255, 85, 38, 0.3);
+
+  /* 1-Tap Brand Radio Grid (5 core vehicle brands -> zero dropdown scrolling!) */
+  .brand-radio-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.55rem;
   }
+  .choice-label {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-block-size: var(--tap-min);
+    padding: 0.65rem 0.5rem;
+    border-radius: 0.75rem;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1.5px solid rgba(255, 255, 255, 0.16);
+    font-weight: 600;
+    font-size: 0.92rem;
+    cursor: pointer;
+    text-align: center;
+  }
+  input[type="radio"]:checked + .choice-label {
+    background: rgba(255, 85, 38, 0.2);
+    border-color: var(--ember);
+    color: #FFFFFF;
+  }
+  input[type="radio"]:focus-visible + .choice-label {
+    outline: 3px solid var(--ember);
+    outline-offset: 2px;
+  }
+
+  /* Mobile-Safe Select & Text Input (>=16px font, custom SVG arrow, 100% max-width) */
+  .select-ctrl, .input-ctrl {
+    inline-size: 100%;
+    max-inline-size: 100%;
+    min-block-size: var(--tap-min);
+    padding: 0.75rem 0.95rem;
+    border-radius: 0.75rem;
+    background-color: rgba(255, 255, 255, 0.07);
+    border: 1.5px solid rgba(255, 255, 255, 0.2);
+    color: #FFFFFF;
+    font: inherit;
+    font-size: max(1rem, 1em);
+  }
+  .sys-radio-list {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.5rem;
+  }
+  .sys-radio-list .choice-label {
+    justify-content: space-between;
+    text-align: left;
+    padding: 0.7rem 0.9rem;
+    font-size: 0.9rem;
+  }
+
+  /* Reversible Binary Toggle via Semantic Checkbox */
+  .fleet-check-label {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    min-block-size: var(--tap-min);
+    padding: 0.85rem 0.95rem;
+    border-radius: 0.85rem;
+    background: rgba(255, 85, 38, 0.1);
+    border: 1.5px solid rgba(255, 85, 38, 0.34);
+    cursor: pointer;
+  }
+  .fleet-check-label input[type="checkbox"] {
+    inline-size: 1.35rem;
+    block-size: 1.35rem;
+    accent-color: var(--ember);
+    flex-shrink: 0;
+    margin: 0;
+  }
+
   .wave-card {
-    position: relative; border-radius: 24px; overflow: hidden;
-    border: 1px solid var(--border-spec); padding: 32px;
-    display: flex; flex-direction: column; justify-content: space-between; gap: 20px;
+    position: relative;
+    border-radius: 1.25rem;
+    overflow: hidden;
+    border: 1.5px solid rgba(255, 85, 38, 0.38);
+    padding: 1.35rem;
     background: #08090C;
+    min-inline-size: 0;
   }
-  .wave-bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0.42; }
-  .wave-inner { position: relative; z-index: 2; display: flex; flex-direction: column; justify-content: space-between; height: 100%; gap: 22px; }
+  .wave-bg { position: absolute; inset: 0; inline-size: 100%; block-size: 100%; object-fit: cover; opacity: 0.4; }
+  .wave-inner { position: relative; z-index: 2; display: flex; flex-direction: column; justify-content: space-between; block-size: 100%; gap: 1.25rem; }
 
-  /* Location & San Nicolás Hub */
-  .map-sec { padding: 84px 0; background: var(--obsidian); border-top: 1px solid var(--border-spec); }
-  .map-layout { display: grid; grid-template-columns: 0.92fr 1.08fr; gap: 28px; align-items: stretch; }
-  .hub-box { background: var(--card-dark); border: 1px solid var(--border-spec); border-radius: 24px; padding: 30px; display: flex; flex-direction: column; justify-content: space-between; gap: 18px; }
-  .map-embed { border-radius: 24px; overflow: hidden; min-height: 330px; border: 1px solid var(--border-spec); }
-  .map-embed iframe { width: 100%; height: 100%; min-height: 330px; border: 0; display: block; }
+  /* MOBILE-FIRST MAP */
+  .map-sec { padding: 3.75rem 0; background: var(--obsidian); border-top: 1px solid var(--border-spec); }
+  .map-layout { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.25rem; }
+  .hub-box { background: var(--card-dark); border: 1px solid var(--border-spec); border-radius: 1.25rem; padding: 1.35rem; display: flex; flex-direction: column; gap: 1rem; }
+  .map-embed { inline-size: 100%; min-inline-size: 0; block-size: clamp(14rem, 58vw, 21rem); border-radius: 1.25rem; overflow: hidden; border: 1px solid var(--border-spec); }
+  .map-embed iframe { inline-size: 100%; block-size: 100%; border: 0; }
 
-  footer { background: #030305; border-top: 1px solid var(--border-spec); padding: 36px 0; font-size: 13.5px; color: var(--chrome); }
-  .foot-wrap { display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; }
-  .foot-wrap a { color: #FF8563; font-weight: 600; }
-
-  @media (max-width: 900px) {
-    .nav-links { display: none; }
-    .logo { font-size: 13.5px; gap: 8px; }
-    .nav-bar .btn { padding: 9px 14px; font-size: 12.5px; min-height: 40px; }
-    h1 { font-size: clamp(34px, 9vw, 46px); }
-    .hero-wrap, .finder-grid, .map-layout { grid-template-columns: 1fr; }
-    .finder-sec, .map-sec { padding: 64px 0; }
+  footer {
+    background: #030305;
+    border-top: 1px solid var(--border-spec);
+    padding: 2.25rem 0 calc(2.25rem + env(safe-area-inset-bottom, 0px));
+    font-size: 0.85rem;
+    color: var(--chrome);
   }
+  .foot-wrap { display: flex; flex-direction: column; gap: 0.75rem; }
+  .foot-wrap a { color: #FF8563; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+
+  /* CONTAINER QUERIES */
+  @container part-finder (inline-size > 34rem) {
+    .brand-radio-grid { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+  }
+  @container part-finder (inline-size > 56rem) {
+    .finder-form { grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr); align-items: stretch; gap: 1.75rem; }
+  }
+
+  /* TABLET SCALE-UP */
+  @media (min-width: 48rem) {
+    .container { width: min(100% - 3rem, 76rem); }
+    .hero-btns { flex-direction: row; flex-wrap: wrap; }
+    .finder-sec, .map-sec { padding: 5.25rem 0; }
+    .finder-card, .wave-card, .hub-box { padding: 2rem; }
+    .foot-wrap { flex-direction: row; justify-content: space-between; align-items: center; }
+  }
+
+  /* DESKTOP SCALE-UP */
+  @media (min-width: 64rem) {
+    .logo { flex: 0 1 auto; font-size: 1rem; }
+    .nav-links { display: flex; gap: 1.65rem; font-size: 0.88rem; color: var(--chrome); }
+    .nav-links a:hover { color: #FFFFFF; }
+    .hero-wrap { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr); align-items: end; gap: 2.5rem; }
+    .map-layout { grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr); align-items: stretch; gap: 1.75rem; }
+    .map-embed { aspect-ratio: auto; min-block-size: 21rem; }
+  }
+
   @media (prefers-reduced-motion: reduce) {
-    *, *::before, *::after { animation: none !important; transition: none !important; }
+    *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
   }
 </style>
 </head>
@@ -161,16 +390,14 @@
 <header class="nav-bar">
   <div class="container nav-inner">
     <a href="#" class="logo">
-      <span class="logo-ring">MR</span>
-      <span>Multinacional De Repuestos · Cali</span>
+      <span class="logo-ring" aria-hidden="true">MR</span>
+      <span>Multinacional Repuestos <span class="brand-sub">· San Nicolás, Cali</span></span>
     </a>
     <nav class="nav-links" aria-label="Navegación">
       <a href="#buscador">Buscador por Vehículo</a>
       <a href="#sede">Mostrador San Nicolás</a>
     </nav>
-    <a class="btn btn-ember" href="https://wa.me/573135945646?text=Hola%20Multinacional%20De%20Repuestos%2C%20busco%20confirmar%20disponibilidad%20de%20un%20repuesto.">
-      Cotizar por Placa / Foto
-    </a>
+    <a class="btn btn-ember btn-nav" href="#buscador">Cotizar Pieza</a>
   </div>
 </header>
 
@@ -179,24 +406,24 @@
   <div class="hero-vignette"></div>
   <div class="container hero-wrap">
     <div>
-      <div class="badge-spec">Carrera 5 # 17-53 · Zona Autopartista San Nicolás</div>
+      <div class="badge-spec">Carrera 5 # 17-53 · San Nicolás, Cali</div>
       <h1>Precisión multimarca sin detener tu <em>taller</em>.</h1>
       <p class="hero-copy">
-        Partes de motor, suspensión, frenos e inyección para líneas particulares, utilitarios y flotas de taxis en Cali. Consulta stock exacto en minutos antes de desplazar a tu mecánico.
+        Partes de motor, suspensión, frenos e inyección para particulares, utilitarios y flotas de taxis en Cali. Confirma disponibilidad desde tu celular antes de desplazar al mecánico.
       </p>
-      <div style="display:flex;flex-wrap:wrap;gap:12px;">
+      <div class="hero-btns">
         <a class="btn btn-ember" href="#buscador">Buscar Repuesto por Marca →</a>
-        <a class="btn btn-chrome" href="https://wa.me/573135945646?text=Hola%20Multinacional%20De%20Repuestos%2C%20les%20env%C3%ADo%20foto%20de%20la%20pieza%20y%20tarjeta%20de%20propiedad.">Enviar Foto de Pieza</a>
+        <a class="btn btn-chrome" href="https://wa.me/573135945646?text=Hola%20Multinacional%20De%20Repuestos%2C%20env%C3%ADo%20foto%20de%20pieza%20y%20tarjeta%20de%20propiedad.">Enviar Foto de Pieza</a>
       </div>
     </div>
 
     <aside class="brands-strip" aria-label="Cobertura multimarca">
-      <div style="display:flex;justify-content:space-between;align-items:baseline;">
-        <strong style="font-size:32px;color:#FF7854;">4.5 ★</strong>
-        <span style="font-size:12.5px;color:var(--chrome);">Google Maps · Cali</span>
+      <div style="display:flex;justify-content:space-between;align-items:baseline;gap:0.5rem;">
+        <strong style="font-size:2rem;color:#FF7854;">4.5 ★</strong>
+        <span style="font-size:0.8rem;color:var(--chrome);">Google Maps · Cali</span>
       </div>
-      <p style="font-size:13.5px;color:#D4D4D8;margin:8px 0 0;line-height:1.5;">
-        Inventario de alta rotación y precios aliados para talleres mecánicos, aseguradoras y flotas de servicio público:
+      <p style="font-size:0.86rem;color:#D4D4D8;margin:0.4rem 0 0;">
+        Inventario de alta rotación y precios aliados para talleres mecánicos y servicio público:
       </p>
       <div class="brand-chips">
         <span>Chevrolet</span><span>Renault</span><span>Kia</span><span>Hyundai</span><span>Nissan</span><span>Mazda</span>
@@ -207,64 +434,100 @@
 
 <section id="buscador" class="finder-sec" data-interactive="vehicle-part-finder">
   <div class="container">
-    <div style="margin-bottom:36px;">
-      <span style="color:#FF7854;font-size:12px;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;">Verificación Instantánea de Referencia</span>
-      <h2 style="font-size:clamp(32px,4.2vw,52px);letter-spacing:-0.03em;margin:8px 0 0;">Consulta disponibilidad por línea y sistema mecánico.</h2>
-    </div>
+    <span style="color:#FF7854;font-size:0.75rem;font-weight:700;letter-spacing:0.09em;text-transform:uppercase;">Verificación Táctil de Stock</span>
+    <h2>Consulta disponibilidad por marca y sistema.</h2>
 
-    <div class="finder-grid">
+    <form id="partForm" class="finder-form" action="https://wa.me/573135945646" method="GET" novalidate>
       <div class="finder-card">
-        <label class="lbl" for="carBrand">1. Marca y línea del vehículo</label>
-        <select id="carBrand">
-          <option value="Chevrolet (Sail / Onix / Spark GT / Tracker / NHR)">Chevrolet (Sail / Onix / Spark GT / Tracker / NHR)</option>
-          <option value="Renault (Logan / Sandero / Duster / Stepway / Kangoo)">Renault (Logan / Sandero / Duster / Stepway / Kangoo)</option>
-          <option value="Kia (Picanto Ion / Ekotaxi / Rio / Soluto / Sportage)">Kia (Picanto Ion / Ekotaxi / Rio / Soluto / Sportage)</option>
-          <option value="Hyundai (Grand i10 / Accent / Cronos / Tucson / HD)">Hyundai (Grand i10 / Accent / Tucson / Línea Pesada)</option>
-          <option value="Nissan (March / Versa / Sentra / Frontier NP300)">Nissan (March / Versa / Sentra / Frontier NP300)</option>
-        </select>
-
-        <label class="lbl" for="carSystem">2. Sistema requerido</label>
-        <select id="carSystem">
-          <option value="Motor, Empaquetadura, Bomba de Agua y Correa/Cadena">Motor, Empaquetadura, Bomba de Agua y Distribución</option>
-          <option value="Suspensión: Amortiguadores, Tijeras, Terminales y Rodamientos">Suspensión: Amortiguadores, Tijeras y Rodamientos</option>
-          <option value="Frenos: Pastillas Cerámicas, Discos, Campanas y Cilindros">Frenos: Pastillas Cerámicas, Discos y Cilindros</option>
-          <option value="Transmisión: Kit de Embrague, Prensa, Disco y Balinera">Transmisión: Kit de Embrague, Prensa y Balinera</option>
-          <option value="Eléctrico e Inyección: Sensores, Bobinas e Inyectores">Eléctrico e Inyección: Sensores, Bobinas e Inyectores</option>
-        </select>
-
-        <label class="lbl" for="carRef">3. Modelo (año), cilindraje o referencia específica</label>
-        <input id="carRef" type="text" placeholder="Ej. Modelo 2021 1.4L — necesito kit de distribución y bomba">
-
-        <div class="fleet-toggle">
-          <div>
-            <strong style="font-size:14px;display:block;">¿Eres Jefe de Taller o Flota de Taxis?</strong>
-            <span style="font-size:12.5px;color:#D4D4D8;">Activa prioridad de mostrador y lista de precios aliada</span>
+        <fieldset class="form-group">
+          <legend class="lbl">1. Marca del vehículo</legend>
+          <div class="brand-radio-grid">
+            <div>
+              <input class="visually-hidden" type="radio" name="brand" id="br1" value="Chevrolet (Sail / Onix / Spark / NHR)" checked>
+              <label class="choice-label" for="br1">Chevrolet</label>
+            </div>
+            <div>
+              <input class="visually-hidden" type="radio" name="brand" id="br2" value="Renault (Logan / Duster / Sandero / Kangoo)">
+              <label class="choice-label" for="br2">Renault</label>
+            </div>
+            <div>
+              <input class="visually-hidden" type="radio" name="brand" id="br3" value="Kia (Picanto / Ekotaxi / Rio / Sportage)">
+              <label class="choice-label" for="br3">Kia</label>
+            </div>
+            <div>
+              <input class="visually-hidden" type="radio" name="brand" id="br4" value="Hyundai (Grand i10 / Accent / Tucson / HD)">
+              <label class="choice-label" for="br4">Hyundai</label>
+            </div>
+            <div>
+              <input class="visually-hidden" type="radio" name="brand" id="br5" value="Nissan (March / Versa / Sentra / Frontier)">
+              <label class="choice-label" for="br5">Nissan</label>
+            </div>
           </div>
-          <button type="button" id="fleetBtn" class="btn btn-chrome" style="min-height:40px;padding:8px 16px;">Particular</button>
+        </fieldset>
+
+        <fieldset class="form-group">
+          <legend class="lbl">2. Sistema mecánico</legend>
+          <div class="sys-radio-list">
+            <div>
+              <input class="visually-hidden" type="radio" name="system" id="sy1" value="Motor, Empaquetadura y Distribución" checked>
+              <label class="choice-label" for="sy1"><span>Motor y Distribución</span><span style="font-size:0.75rem;color:#FF8563;">Bomba / Kit</span></label>
+            </div>
+            <div>
+              <input class="visually-hidden" type="radio" name="system" id="sy2" value="Suspensión, Amortiguadores y Tijeras">
+              <label class="choice-label" for="sy2"><span>Suspensión y Tijeras</span><span style="font-size:0.75rem;color:#FF8563;">Amortiguación</span></label>
+            </div>
+            <div>
+              <input class="visually-hidden" type="radio" name="system" id="sy3" value="Frenos: Pastillas, Discos y Cilindros">
+              <label class="choice-label" for="sy3"><span>Frenos y Discos</span><span style="font-size:0.75rem;color:#FF8563;">Cerámicos</span></label>
+            </div>
+            <div>
+              <input class="visually-hidden" type="radio" name="system" id="sy4" value="Transmisión y Kit de Embrague">
+              <label class="choice-label" for="sy4"><span>Kit de Embrague</span><span style="font-size:0.75rem;color:#FF8563;">Prensa / Disco</span></label>
+            </div>
+            <div>
+              <input class="visually-hidden" type="radio" name="system" id="sy5" value="Sensores, Bobinas e Inyección">
+              <label class="choice-label" for="sy5"><span>Sensores e Inyección</span><span style="font-size:0.75rem;color:#FF8563;">Eléctrico</span></label>
+            </div>
+          </div>
+        </fieldset>
+
+        <div class="form-group">
+          <label class="lbl" for="carRef">3. Modelo (año) o pieza específica</label>
+          <input id="carRef" name="reference" class="input-ctrl" type="text" enterkeyhint="done" placeholder="Ej. Sail 2021 — kit distribución">
+        </div>
+
+        <div class="form-group">
+          <label class="fleet-check-label" for="fleetCheck">
+            <input type="checkbox" id="fleetCheck" name="fleet" value="1">
+            <span>
+              <strong style="display:block;font-size:0.92rem;">Soy Jefe de Taller o Flota de Taxis</strong>
+              <span style="font-size:0.8rem;color:#D4D4D8;">Activar lista aliada y prioridad de mostrador</span>
+            </span>
+          </label>
         </div>
       </div>
 
-      <div class="wave-card">
+      <div class="wave-card" role="status" aria-live="polite">
         <video class="wave-bg" autoplay muted loop playsinline preload="metadata" src="https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20260818_072341_50851634-bbc3-4c33-9acc-7647d4db44aa.mp4"></video>
         <div class="wave-inner">
           <div>
-            <span style="font-size:12px;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:#FF8563;">Ficha Técnica Lista para Asesor</span>
-            <h3 id="summaryTitle" style="font-size:26px;line-height:1.18;margin:12px 0;">Chevrolet · Motor y Distribución</h3>
-            <p id="summaryDesc" style="color:#D4D4D8;font-size:14.5px;line-height:1.6;">
-              Tu solicitud llegará estructurada al mostrador técnico de la Carrera 5 # 17-53 para confirmar marca OEM/homologada, precio exacto y envío inmediato en Cali.
+            <span style="font-size:0.75rem;font-weight:700;letter-spacing:0.09em;text-transform:uppercase;color:#FF8563;">Solicitud Lista para Asesor</span>
+            <h3 id="summaryTitle" style="font-size:1.5rem;line-height:1.2;margin:0.6rem 0;">Chevrolet · Motor y Distribución</h3>
+            <p id="summaryDesc" style="color:#E4E4E7;font-size:0.92rem;margin:0;">
+              Tu consulta llegará directo al mostrador técnico de Carrera 5 # 17-53 para validar stock OEM/homologado y despacho motorizado en Cali.
             </p>
           </div>
           <div>
-            <p style="font-size:12.5px;color:var(--chrome);margin:0 0 12px;">
-              Tip: Al abrir WhatsApp puedes adjuntar foto de la pieza usada o de la tarjeta de propiedad para validación por VIN.
+            <p style="font-size:0.8rem;color:var(--chrome);margin:0 0 0.75rem;">
+              Al abrir WhatsApp podrás adjuntar foto de la pieza usada o tarjeta de propiedad.
             </p>
-            <button type="button" id="sendPartWa" class="btn btn-ember" style="width:100%;font-size:15px;">
-              Confirmar Stock y Precio en WhatsApp →
+            <button type="submit" class="btn btn-ember btn-full">
+              Confirmar Stock en WhatsApp →
             </button>
           </div>
         </div>
       </div>
-    </div>
+    </form>
   </div>
 </section>
 
@@ -272,15 +535,15 @@
   <div class="container map-layout">
     <div class="hub-box">
       <div>
-        <span style="color:#FF7854;font-size:12px;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;">Punto Tradicional Autopartista</span>
-        <h2 style="font-size:clamp(28px,3.2vw,42px);margin:10px 0 14px;">Carrera 5 # 17-53, San Nicolás, Cali</h2>
-        <p style="color:#B4B4BE;font-size:15px;line-height:1.6;margin:0 0 16px;">
-          Despacho rápido con motorizado a talleres en toda el área metropolitana de Cali, Yumbo, Palmira y Jamundí, o retiro directo sin fila previa confirmación.
+        <span style="color:#FF7854;font-size:0.75rem;font-weight:700;letter-spacing:0.09em;text-transform:uppercase;">Punto Tradicional Autopartista</span>
+        <h2 style="margin:0.4rem 0 0.75rem;">Carrera 5 # 17-53, San Nicolás, Cali</h2>
+        <p style="color:#C4C4CE;font-size:0.95rem;margin:0 0 0.9rem;">
+          Despacho rápido con motorizado a talleres en Cali, Yumbo, Palmira y Jamundí, o retiro directo sin fila.
         </p>
-        <p style="font-size:14px;margin:6px 0;"><strong>WhatsApp Mostrador Técnico:</strong> +57 313 594 5646</p>
-        <p style="font-size:14px;margin:6px 0;"><strong>PBX Fijo Cali:</strong> (602) 888 1245</p>
+        <p style="font-size:0.9rem;margin:0.35rem 0;"><strong>WhatsApp Técnico:</strong> +57 313 594 5646</p>
+        <p style="font-size:0.9rem;margin:0.35rem 0;"><strong>PBX Fijo Cali:</strong> (602) 888 1245</p>
       </div>
-      <a class="btn btn-chrome" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Multinacional+De+Repuestos+Carrera+5+17-53+Cali">
+      <a class="btn btn-chrome btn-full" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Multinacional+De+Repuestos+Carrera+5+17-53+Cali">
         Cómo llegar en Google Maps ↗
       </a>
     </div>
@@ -301,38 +564,33 @@
 
 <script>
 (function() {
-  const brand = document.getElementById('carBrand');
-  const sys = document.getElementById('carSystem');
+  const form = document.getElementById('partForm');
   const ref = document.getElementById('carRef');
-  const fleetBtn = document.getElementById('fleetBtn');
+  const fleet = document.getElementById('fleetCheck');
   const titleEl = document.getElementById('summaryTitle');
   const descEl = document.getElementById('summaryDesc');
-  const waBtn = document.getElementById('sendPartWa');
-  let isFleet = false;
 
   function sync() {
-    const bShort = brand.value.split('(')[0].trim();
-    const sShort = sys.value.split(':')[0].trim();
-    titleEl.textContent = bShort + ' · ' + sShort + (isFleet ? ' (Convenio Taller/Flota)' : '');
-    descEl.textContent = 'Consulta lista para ' + brand.value + ' — ' + sys.value +
+    const brEl = form.querySelector('input[name="brand"]:checked');
+    const syEl = form.querySelector('input[name="system"]:checked');
+    const brandVal = brEl ? brEl.value : 'Chevrolet';
+    const sysVal = syEl ? syEl.value : 'Motor y Distribución';
+    const bShort = brandVal.split('(')[0].trim();
+    titleEl.textContent = bShort + ' · ' + sysVal + (fleet.checked ? ' (Taller/Flota)' : '');
+    descEl.textContent = 'Consulta lista para ' + brandVal + ' — ' + sysVal +
       (ref.value.trim() ? (' · Detalle: ' + ref.value.trim()) : '') + '.';
+    return { brandVal, sysVal };
   }
 
-  fleetBtn.addEventListener('click', () => {
-    isFleet = !isFleet;
-    fleetBtn.textContent = isFleet ? 'Taller / Flota Activo ✓' : 'Particular';
-    fleetBtn.style.background = isFleet ? '#FF5526' : 'rgba(255,255,255,0.07)';
-    sync();
-  });
-  brand.addEventListener('change', sync);
-  sys.addEventListener('change', sync);
+  form.addEventListener('change', sync);
   ref.addEventListener('input', sync);
-
-  waBtn.addEventListener('click', () => {
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const d = sync();
     const msg = 'Hola Multinacional De Repuestos Cali, busco cotización' +
-      (isFleet ? ' [CONVENIO TALLER / FLOTA]' : '') +
-      ' para: ' + brand.value + ' | Sistema: ' + sys.value +
-      (ref.value.trim() ? (' | Detalle/Modelo: ' + ref.value.trim()) : '') + '.';
+      (fleet.checked ? ' [CONVENIO TALLER / FLOTA]' : '') +
+      ' para: ' + d.brandVal + ' | Sistema: ' + d.sysVal +
+      (ref.value.trim() ? (' | Detalle: ' + ref.value.trim()) : '') + '.';
     window.open('https://wa.me/573135945646?text=' + encodeURIComponent(msg), '_blank');
   });
   sync();
