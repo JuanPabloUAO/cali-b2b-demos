@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Seguridad Industrial Cárdenas S.A.S. | Cali</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+    body { margin: 0; font-family: system-ui, -apple-system, sans-serif; background: #111827; color: #F8FAFC; line-height: 1.5; }
+    .wrap { max-width: 720px; margin: 0 auto; padding: 28px 18px 48px; }
+    .badge { display: inline-block; padding: 6px 12px; border-radius: 999px; background: rgba(255,255,255,0.08); color: #F59E0B; font-size: 13px; font-weight: 600; }
+    h1 { font-size: clamp(1.75rem, 5vw, 2.5rem); margin: 14px 0 10px; line-height: 1.15; }
+    p.lead { color: #CBD5E1; font-size: 1.05rem; margin: 0 0 24px; }
+    .card { background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.12); border-radius: 16px; padding: 20px; }
+    .pills { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 10px; margin: 14px 0 18px; }
+    .pill { display: flex; align-items: center; gap: 8px; padding: 12px; border-radius: 12px; background: rgba(255,255,255,0.06); cursor: pointer; min-height: 48px; font-size: 15px; }
+    .pill input { accent-color: #F59E0B; width: 18px; height: 18px; }
+    input[type="text"] { width: 100%; padding: 14px; border-radius: 12px; border: 1px solid rgba(255,255,255,0.2); background: rgba(0,0,0,0.25); color: #FFF; font-size: 16px; margin-bottom: 14px; }
+    .btn { width: 100%; min-height: 52px; border: 0; border-radius: 12px; background: #F59E0B; color: #09090B; font-weight: 700; font-size: 16px; cursor: pointer; }
+    footer { margin-top: 32px; font-size: 13px; color: #94A3B8; text-align: center; }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <span class="badge">Cali · Atención Directa WhatsApp</span>
+    <h1>Seguridad Industrial Cárdenas S.A.S.</h1>
+    <p class="lead">Prototipo interactivo diseñado para que tus clientes en Cali coticen y agenden en segundos directo a tu WhatsApp.</p>
+    <section class="card">
+      <h2 style="margin-top:0;font-size:1.2rem;">Cotiza Materiales en 30 Segundos</h2>
+      <form id="qform">
+        <div class="pills"><label class="pill"><input type="radio" name="svc" value="Construcción" checked><span>Construcción</span></label>
+<label class="pill"><input type="radio" name="svc" value="Herramienta Eléctrica" ><span>Herramienta Eléctrica</span></label>
+<label class="pill"><input type="radio" name="svc" value="Acero y Perfiles" ><span>Acero y Perfiles</span></label>
+<label class="pill"><input type="radio" name="svc" value="Despacho Obra" ><span>Despacho Obra</span></label></div>
+        <input id="cname" type="text" placeholder="Tu nombre o empresa (opcional)" autocomplete="name">
+        <button class="btn" type="submit">Enviar Solicitud por WhatsApp</button>
+      </form>
+    </section>
+    <footer>Prototipo 48h · Ing. Juan Campo | Autómata Studio</footer>
+  </main>
+  <script>
+    document.getElementById('qform').addEventListener('submit', function(e) {
+      e.preventDefault();
+      var svc = (document.querySelector('input[name="svc"]:checked') || {}).value || 'Información';
+      var nm = (document.getElementById('cname').value || '').trim();
+      var txt = 'Hola Seguridad Industrial Cárdenas S.A.S., vi su web y quiero solicitar: ' + svc + (nm ? ' (' + nm + ')' : '');
+      window.open('https://wa.me/573164237947?text=' + encodeURIComponent(txt), '_blank');
+    });
+  </script>
+</body>
+</html>
